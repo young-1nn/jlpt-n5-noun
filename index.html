@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>JLPT N5 7일 완성 보카</title>
+
+  <!-- iOS Safari 홈 화면 추가(PWA) 네이티브 앱 설정 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="N5 보카 7일" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <!-- 오렌지 모티프 앱 아이콘 (SVG Data URI) -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23FF9A62'/%3E%3Ccircle cx='90' cy='96' r='50' fill='%23FFF3EB'/%3E%3Ccircle cx='90' cy='96' r='40' fill='%23FF7B39'/%3E%3Cpath d='M90 56 L90 136 M50 96 L130 96 M62 68 L118 124 M118 68 L62 124' stroke='%23FFF3EB' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M90 46 C96 30, 118 28, 122 42 C110 48, 98 48, 90 46 Z' fill='%234ADE80'/%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Noto Sans KR"', 'Inter', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            orange: {
+              50: '#FFF8F3',
+              100: '#FFF0E5',
+              200: '#FFDEC7',
+              300: '#FFC299',
+              400: '#FF9F68', // 파스텔 오렌지 키컬러
+              500: '#FF8847',
+              600: '#FF7024', // 강조 오렌지
+              700: '#E0560E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #EFECE9; /* 데스크톱 외부 배경 */
+      color: #1C1917;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: none;
+    }
+
+    /* iOS 모바일 앱 컨테이너 (데스크톱에서 430px 아이폰 프레임으로 표시) */
+    #ios-app-shell {
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: #FAFAFA;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(28, 25, 23, 0.08);
+    }
+
+    @media (min-width: 450px) {
+      body {
+        padding: 16px 0;
+      }
+      #ios-app-shell {
+        min-height: calc(100dvh - 32px);
+        max-height: calc(100dvh - 32px);
+        border-radius: 40px;
+        border: 6px solid #292524;
+        overflow: hidden;
+      }
+    }
+
+    /* 스크롤 영역 */
+    #app-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+
+    /* 상단 노치 여백 대응 */
+    .ios-header {
+      padding-top: max(12px, env(safe-area-inset-top));
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* 하단 탭바 홈 인디케이터 여백 대응 */
+    .ios-tabbar {
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .jp-text {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    /* 가로 스크롤바 숨김 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 쪽지시험 가리기(블러) */
+    .masked-blur {
+      filter: blur(6px);
+      user-select: none;
+      transition: filter 0.18s ease;
+    }
+    .masked-blur.revealed {
+      filter: blur(0);
+    }
+
+    /* 플래시카드 3D 플립 */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- iOS 네이티브 앱 쉘 -->
+  <div id="ios-app-shell">
+
+    <!-- 상단 Sticky 네비게이션 바 -->
+    <header class="ios-header sticky top-0 z-30 border-b border-stone-200/70 px-4 pb-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <!-- 오렌지 과일 모티프 커스텀 SVG 앱 아이콘 -->
+          <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-orange-400 to-orange-500 flex items-center justify-center shadow-sm shadow-orange-400/30">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="13" r="8" fill="#FFF3EB" fill-opacity="0.25" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 5C13.5 2.5 16.5 2.5 17.5 4.5C15.5 5.5 13.5 5.5 12 5Z" fill="#A7F3D0" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M12 8V18M7 13H17M8.8 9.8L15.2 16.2M15.2 9.8L8.8 16.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.8"/>
+            </svg>
+          </div>
+          <div>
+            <h1 id="header-title" class="text-base font-bold text-stone-900 tracking-tight leading-tight">7일 학습 플랜</h1>
+            <p class="text-[11px] text-stone-400 font-medium">JLPT N5 보카 쪽지시험</p>
+          </div>
+        </div>
+
+        <!-- 우측 진행률 알약 뱃지 -->
+        <div class="flex items-center gap-1.5 bg-orange-100/90 border border-orange-200/80 px-2.5 py-1 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+          <span id="header-progress-pill" class="text-xs font-bold text-orange-700">0%</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 메인 스크롤 컨텐츠 영역 -->
+    <div id="app-scroll-area" class="px-4 pt-4">
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: 학습 플랜 (7일 로드맵)                              -->
+      <!-- ========================================================= -->
+      <section id="tab-plan" class="space-y-4">
+        <!-- 상단 오렌지 그라데이션 요약 카드 -->
+        <div class="rounded-3xl bg-gradient-to-br from-orange-400 via-orange-400 to-orange-500 p-5 text-white shadow-lg shadow-orange-400/25 relative overflow-hidden">
+          <!-- 배경 장식용 오렌지 슬라이스 SVG -->
+          <svg class="w-32 h-32 text-white/15 absolute -right-6 -bottom-6 pointer-events-none" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="6"/>
+            <path d="M50 6V94M6 50H94M19 19L81 81M81 19L19 81" stroke="currentColor" stroke-width="4"/>
+          </svg>
+
+          <div class="relative z-10">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-sm text-[11px] font-bold">
+                출퇴근 7일 완성 코스
+              </span>
+              <span id="plan-total-fraction" class="text-xs font-bold text-orange-50">0 / 0 단어</span>
+            </div>
+
+            <div class="mt-3 flex items-baseline gap-2">
+              <span id="plan-total-percent" class="text-3xl font-extrabold tracking-tight">0%</span>
+              <span class="text-xs text-orange-100 font-medium">완주 달성</span>
+            </div>
+
+            <!-- 프로그레스 바 -->
+            <div class="w-full h-2.5 bg-black/15 rounded-full overflow-hidden mt-3">
+              <div id="plan-total-bar" class="h-full bg-white rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-white/20 flex items-center justify-between text-[11px] text-orange-50">
+              <span>🔥 헷갈림(오답): <strong id="plan-wrong-badge" class="text-white">0개</strong></span>
+              <button onclick="openResetModal()" class="underline opacity-85 hover:opacity-100">기록 초기화</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7일 로드맵 섹션 타이틀 -->
+        <div class="flex items-center justify-between px-1 pt-1">
+          <h2 class="text-sm font-bold text-stone-800">일차별 커리큘럼 (1~30일치 압축)</h2>
+          <span class="text-[11px] text-stone-400">터치하여 바로 학습</span>
+        </div>
+
+        <!-- Day 1 ~ Day 7 카드 리스트 -->
+        <div id="plan-day-list" class="space-y-3">
+          <!-- JS로 렌더링 -->
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: 학습 (출퇴근 한손 학습 모드)                        -->
+      <!-- ========================================================= -->
+      <section id="tab-study" class="hidden space-y-3.5">
+        <!-- 상단 Day 1 ~ Day 7 가로 스크롤 필터 칩 -->
+        <div id="study-day-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+          <!-- JS로 렌더링 -->
+        </div>
+
+        <!-- 현재 선택 Day 요약 & 한손 빠른 컨트롤 바 -->
+        <div class="bg-white rounded-2xl border border-stone-200/80 p-3.5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span id="study-badge-day" class="px-2 py-0.5 rounded-md bg-orange-100 text-orange-700 text-[11px] font-extrabold">DAY 1</span>
+                <h2 id="study-title" class="text-sm font-bold text-stone-900">기초 명사 I</h2>
+              </div>
+              <p id="study-sub" class="text-[11px] text-stone-400 mt-0.5">쪽지시험 1~5일차 · 0/0 암기</p>
+            </div>
+
+            <!-- 리스트 / 카드 뷰 전환 세그먼트 -->
+            <div class="inline-flex p-0.5 bg-stone-100 rounded-xl">
+              <button id="btn-mode-list" onclick="setStudyMode('list')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white text-stone-900 shadow-sm transition">
+                리스트
+              </button>
+              <button id="btn-mode-card" onclick="setStudyMode('card')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-stone-500 transition">
+                카드
+              </button>
+            </div>
+          </div>
+
+          <!-- 엄지손가락 원터치 가리기 토글 버튼 2종 -->
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100">
+            <button id="btn-mask-reading" onclick="toggleMask('reading')" class="py-2 px-3 rounded-xl text-xs font-semibold border border-stone-200 bg-stone-50 text-stone-700 flex items-center justify-center gap-1.5 active:scale-95 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg>
+              <span>읽기 가리기</span>
+            </button>
+            <button id="btn-mask-meaning" onclick="toggleMask('meaning')" class="py-2 px-3 rounded-xl text-xs font-semibold border border-stone-200 bg-stone-50 text-stone-700 flex items-center justify-center gap-1.5 active:scale-95 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg>
+              <span>의미 가리기</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- [뷰 A] 모바일 카드형 리스트 뷰 -->
+        <div id="study-list-view" class="space-y-2.5">
+          <!-- JS로 단어 카드 아이템 렌더링 -->
+        </div>
+
+        <!-- [뷰 B] 한손 터치 플래시카드 뷰 -->
+        <div id="study-card-view" class="hidden space-y-4 pt-1">
+          <div class="flex items-center justify-between px-1 text-xs">
+            <span class="text-stone-400">카드를 탭하면 뒤집힙니다</span>
+            <span id="fc-counter" class="font-bold text-orange-600">1 / 20</span>
+          </div>
+
+          <!-- 플래시카드 본체 (터치 스와이프 & 탭 지원) -->
+          <div id="flashcard-touch-zone" class="perspective-1000 w-full h-72 cursor-pointer" onclick="flipFlashcard()">
+            <div id="flashcard-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+              <!-- 앞면 -->
+              <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-orange-200 shadow-md p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span id="fc-bookday" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-orange-50 text-orange-700">1日目</span>
+                  <button onclick="event.stopPropagation(); speakCurrentFlashcard()" class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center active:scale-90 transition" title="발음 듣기">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>
+                  </button>
+                </div>
+                <div class="text-center my-auto px-2">
+                  <div id="fc-mark" class="text-[11px] font-bold text-orange-500 mb-1">■ 핵심기출</div>
+                  <div id="fc-word" class="jp-text text-3xl font-bold text-stone-900 break-keep leading-snug">秋</div>
+                </div>
+                <div class="text-center text-[11px] text-stone-400">터치하여 읽기·뜻 확인</div>
+              </div>
+
+              <!-- 뒷면 -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-orange-50 rounded-3xl border-2 border-orange-400 shadow-md p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span id="fc-bookday-back" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-orange-700">1日目</span>
+                  <button onclick="event.stopPropagation(); speakCurrentFlashcard()" class="w-10 h-10 rounded-full bg-white text-orange-600 flex items-center justify-center shadow-sm active:scale-90 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>
+                  </button>
+                </div>
+                <div class="text-center my-auto space-y-2.5 px-2">
+                  <div id="fc-reading" class="jp-text text-xl font-bold text-orange-600 break-keep">あき</div>
+                  <div class="w-10 h-0.5 bg-orange-200 mx-auto"></div>
+                  <div id="fc-meaning" class="text-lg font-bold text-stone-900 break-keep">가을</div>
+                </div>
+                <div class="text-center text-[11px] text-orange-600 font-medium">좌우 스와이프 또는 버튼으로 이동</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 하단 엄지 컨트롤 버튼 -->
+          <div class="flex items-center gap-2">
+            <button onclick="prevFlashcard()" class="w-12 h-12 rounded-2xl bg-white border border-stone-200 flex items-center justify-center text-stone-700 active:scale-95 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <button id="fc-btn-wrong" onclick="toggleCurrentCardWrong()" class="flex-1 h-12 rounded-2xl font-bold text-xs border border-rose-200 bg-rose-50 text-rose-600 active:scale-95 transition">
+              헷갈림 +
+            </button>
+            <button id="fc-btn-mem" onclick="toggleCurrentCardMem()" class="flex-1 h-12 rounded-2xl font-bold text-xs bg-orange-500 text-white shadow-sm shadow-orange-400/30 active:scale-95 transition">
+              외움 체크 ✓
+            </button>
+            <button onclick="nextFlashcard()" class="w-12 h-12 rounded-2xl bg-white border border-stone-200 flex items-center justify-center text-stone-700 active:scale-95 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: 복습 (오답노트 & 미니 쪽지시험)                     -->
+      <!-- ========================================================= -->
+      <section id="tab-review" class="hidden space-y-4">
+        <!-- 상단 iOS 세그먼트 컨트롤 -->
+        <div class="p-1 bg-stone-200/70 rounded-2xl grid grid-cols-3 gap-1">
+          <button id="seg-wrong" onclick="setReviewSubTab('wrong')" class="py-2 rounded-xl text-xs font-bold bg-white text-stone-900 shadow-sm transition">
+            오답노트 <span id="seg-wrong-count" class="text-orange-600">0</span>
+          </button>
+          <button id="seg-choice" onclick="setReviewSubTab('choice')" class="py-2 rounded-xl text-xs font-bold text-stone-500 transition">
+            4지선다 퀴즈
+          </button>
+          <button id="seg-test" onclick="setReviewSubTab('test')" class="py-2 rounded-xl text-xs font-bold text-stone-500 transition">
+            쪽지시험 테스트
+          </button>
+        </div>
+
+        <!-- [서브뷰 1] 오답노트 -->
+        <div id="review-sub-wrong" class="space-y-3">
+          <div id="wrong-empty-state" class="bg-white rounded-3xl border border-stone-200/80 p-8 text-center space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-500 flex items-center justify-center mx-auto mb-1">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+            </div>
+            <div class="text-sm font-bold text-stone-800">오답노트가 비어 있어요!</div>
+            <p class="text-xs text-stone-400 leading-relaxed">학습 탭에서 헷갈리는 단어를 체크하거나<br/>퀴즈에서 틀린 단어가 이곳에 자동으로 모입니다.</p>
+          </div>
+          <div id="wrong-cards-container" class="space-y-2.5">
+            <!-- JS로 오답 카드 렌더링 -->
+          </div>
+        </div>
+
+        <!-- [서브뷰 2 & 3] 4지선다 퀴즈 & 쪽지시험 테스트 공통 컨테이너 -->
+        <div id="review-sub-quiz" class="hidden space-y-3.5">
+          <!-- 범위 선택 바 -->
+          <div class="bg-white rounded-2xl border border-stone-200/80 p-3 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-stone-700 pl-1">출제 범위</span>
+            <div class="flex items-center gap-1.5">
+              <select id="quiz-scope-select" onchange="initQuizSession()" class="px-3 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-xs font-bold text-orange-800 focus:outline-none">
+                <option value="all">전체 (Day 1~7)</option>
+                <option value="wrong">오답노트 단어만</option>
+                <option value="1">Day 1 (기초 명사 I)</option>
+                <option value="2">Day 2 (기초 명사 II)</option>
+                <option value="3">Day 3 (명사 III·조수사)</option>
+                <option value="4">Day 4 (필수 동사)</option>
+                <option value="5">Day 5 (い/な 형용사)</option>
+                <option value="6">Day 6 (부사·외래어)</option>
+                <option value="7">Day 7 (인사말 총정리)</option>
+              </select>
+              <button onclick="initQuizSession()" class="p-2 rounded-xl bg-stone-100 text-stone-600 active:scale-95" title="새 문제 뽑기">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- 모바일 카드형 퀴즈 영역 -->
+          <div class="bg-white rounded-3xl border border-stone-200/80 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <span id="quiz-badge" class="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[11px] font-bold">문제 1 / 10</span>
+              <button onclick="speakQuizCurrent()" class="w-9 h-9 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center active:scale-90">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>
+              </button>
+            </div>
+
+            <div class="text-center py-3">
+              <p id="quiz-prompt" class="text-[11px] text-stone-400 mb-1">알맞은 읽기와 뜻을 고르세요</p>
+              <div id="quiz-word" class="jp-text text-3xl font-bold text-stone-900 break-keep">食べる</div>
+            </div>
+
+            <!-- 4지선다 보기 영역 -->
+            <div id="quiz-choices-area" class="space-y-2">
+              <!-- JS로 렌더링 -->
+            </div>
+
+            <!-- 주관식 쪽지시험 입력 영역 -->
+            <div id="quiz-typing-area" class="hidden space-y-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-stone-500 mb-1">읽기 (히라가나)</label>
+                <input type="text" id="quiz-in-reading" placeholder="예: たべる" class="jp-text w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 focus:bg-white focus:border-orange-400 focus:outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-stone-500 mb-1">의미 (한국어)</label>
+                <input type="text" id="quiz-in-meaning" placeholder="예: 먹다" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 focus:bg-white focus:border-orange-400 focus:outline-none text-sm" />
+              </div>
+              <button id="quiz-submit-btn" onclick="checkTypingAnswer()" class="w-full py-3 rounded-2xl bg-orange-500 text-white font-bold text-sm shadow-sm shadow-orange-400/30 active:scale-98 transition">
+                정답 확인
+              </button>
+            </div>
+
+            <!-- 정답 피드백 & 다음 문제 버튼 -->
+            <div id="quiz-result-box" class="hidden p-3.5 rounded-2xl space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div id="quiz-result-title" class="text-xs font-extrabold">정답입니다!</div>
+                  <div id="quiz-result-desc" class="text-xs mt-0.5 opacity-90"></div>
+                </div>
+              </div>
+              <button onclick="nextQuizStep()" class="w-full py-2.5 rounded-xl bg-stone-900 text-white text-xs font-bold active:scale-98 transition">
+                다음 문제 →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 하단 고정 iOS 스타일 탭 바 (Tab Bar) -->
+    <nav class="ios-tabbar absolute bottom-0 inset-x-0 z-30 border-t border-stone-200/80 px-2 pt-1.5 grid grid-cols-3">
+      <button id="nav-plan" onclick="switchMainTab('plan')" class="flex flex-col items-center justify-center gap-0.5 py-1 text-orange-500 transition">
+        <!-- 오렌지 테마 학습 플랜 아이콘 -->
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span class="text-[10px] font-bold">학습 플랜</span>
+      </button>
+
+      <button id="nav-study" onclick="switchMainTab('study')" class="flex flex-col items-center justify-center gap-0.5 py-1 text-stone-400 transition">
+        <!-- 오렌지 테마 학습 아이콘 -->
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span class="text-[10px] font-bold">학습</span>
+      </button>
+
+      <button id="nav-review" onclick="switchMainTab('review')" class="flex flex-col items-center justify-center gap-0.5 py-1 text-stone-400 transition relative">
+        <!-- 오렌지 테마 복습 아이콘 -->
+        <div class="relative">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="tab-review-dot" class="hidden absolute -top-0.5 -right-1 w-2 h-2 rounded-full bg-orange-500 ring-2 ring-white"></span>
+        </div>
+        <span class="text-[10px] font-bold">복습</span>
+      </button>
+    </nav>
+
+    <!-- 모바일 토스트 알림 -->
+    <div id="ios-toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 translate-y-2">
+      <div id="ios-toast-text" class="px-4 py-2 rounded-full bg-stone-900/90 text-white text-xs font-semibold shadow-lg whitespace-nowrap">
+        알림
+      </div>
+    </div>
+
+    <!-- 초기화 확인 시트 모달 -->
+    <div id="reset-sheet" class="fixed inset-0 z-50 bg-black/40 hidden items-end sm:items-center justify-center p-4">
+      <div class="bg-white rounded-3xl max-w-[380px] w-full p-5 shadow-xl space-y-4">
+        <div class="text-center space-y-1">
+          <h3 class="font-bold text-base text-stone-900">학습 기록 초기화</h3>
+          <p class="text-xs text-stone-500">외운 단어 체크와 오답노트 기록이 모두 삭제됩니다.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="closeResetModal()" class="py-3 rounded-2xl text-xs font-bold bg-stone-100 text-stone-700">취소</button>
+          <button onclick="executeReset()" class="py-3 rounded-2xl text-xs font-bold bg-orange-500 text-white">초기화</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 7일 커리큘럼 메타데이터 (요구사항 기준 Day 1 ~ Day 7 배분)
+    // =========================================================================
+    const PLAN_DAYS = [
+      { day: 1, title: "기초 명사 I", range: "쪽지시험 1~5일차", desc: "시간, 가족, 일상 사물 기초 명사" },
+      { day: 2, title: "기초 명사 II", range: "쪽지시험 6~10일차", desc: "교통, 장소, 날씨, 동물, 지시어" },
+      { day: 3, title: "명사 III & 숫자/조수사", range: "쪽지시험 11~18일차", desc: "계절·생활 명사 및 필수 수사·조수사" },
+      { day: 4, title: "필수 동사", range: "쪽지시험 19~21일차", desc: "일상 동작, 이동, 수수, 학습 핵심 동사" },
+      { day: 5, title: "い/な 형용사", range: "쪽지시험 22~25일차", desc: "성질·감정·상태 묘사 형용사 총정리" },
+      { day: 6, title: "부사 & 외래어", range: "쪽지시험 26~29일차", desc: "빈도·정도 부사 및 필수 가타카나 어휘" },
+      { day: 7, title: "필수 인사말 & 총정리", range: "쪽지시험 30일차 + 종합", desc: "실전 회화 필수 인사표현 완벽 마무리" }
+    ];
+
+    // =========================================================================
+    // 2. 다락원 JLPT 한권으로 끝내기 보카편 N5 쪽지시험 (1日目 ~ 30日目) 데이터
+    // =========================================================================
+    const VOCAB_DB = [
+      // --- DAY 1: 1日目 ~ 5日目 ---
+      { id: 101, day: 1, book: "1日目", mark: "", word: "秋", reading: "あき", meaning: "가을" },
+      { id: 102, day: 1, book: "1日目", mark: "", word: "朝", reading: "あさ", meaning: "아침" },
+      { id: 103, day: 1, book: "1日目", mark: "", word: "朝ご飯", reading: "あさごはん", meaning: "아침밥" },
+      { id: 104, day: 1, book: "1日目", mark: "□", word: "あさって", reading: "あさって", meaning: "모레" },
+      { id: 105, day: 1, book: "1日目", mark: "□", word: "足", reading: "あし", meaning: "발, 다리" },
+      { id: 106, day: 1, book: "1日目", mark: "", word: "明日", reading: "あした", meaning: "내일" },
+      { id: 107, day: 1, book: "1日目", mark: "□", word: "あそこ", reading: "あそこ", meaning: "저기" },
+      { id: 108, day: 1, book: "1日目", mark: "□", word: "頭", reading: "あたま", meaning: "머리" },
+      { id: 109, day: 1, book: "1日目", mark: "", word: "あちら", reading: "あちら", meaning: "저쪽, 저분" },
+      { id: 110, day: 1, book: "1日目", mark: "", word: "後", reading: "あと", meaning: "뒤, 나중" },
+      { id: 111, day: 1, book: "1日目", mark: "■", word: "あなた", reading: "あなた", meaning: "당신" },
+      { id: 112, day: 1, book: "1日目", mark: "□", word: "兄", reading: "あに", meaning: "(나의) 형, 오빠" },
+      { id: 113, day: 1, book: "1日目", mark: "", word: "姉", reading: "あね", meaning: "(나의) 누나, 언니" },
+      { id: 114, day: 1, book: "1日目", mark: "", word: "雨", reading: "あめ", meaning: "비" },
+      { id: 115, day: 1, book: "1日目", mark: "□", word: "家", reading: "いえ / うち", meaning: "집" },
+      { id: 116, day: 1, book: "1日目", mark: "", word: "いくつ", reading: "いくつ", meaning: "몇 개, 몇 살" },
+      { id: 117, day: 1, book: "1日目", mark: "", word: "いくら", reading: "いくら", meaning: "얼마" },
+      { id: 118, day: 1, book: "1日目", mark: "", word: "池", reading: "いけ", meaning: "연못" },
+      { id: 119, day: 1, book: "1日目", mark: "□", word: "医者", reading: "いしゃ", meaning: "의사" },
+      { id: 120, day: 1, book: "1日目", mark: "", word: "いす", reading: "いす", meaning: "의자" },
+
+      { id: 121, day: 1, book: "2日目", mark: "", word: "一日", reading: "いちにち", meaning: "하루" },
+      { id: 122, day: 1, book: "2日目", mark: "", word: "いつ", reading: "いつ", meaning: "언제" },
+      { id: 123, day: 1, book: "2日目", mark: "", word: "一週間", reading: "いっしゅうかん", meaning: "일주일" },
+      { id: 124, day: 1, book: "2日目", mark: "□", word: "犬", reading: "いぬ", meaning: "개" },
+      { id: 125, day: 1, book: "2日目", mark: "", word: "今", reading: "いま", meaning: "지금" },
+      { id: 126, day: 1, book: "2日目", mark: "", word: "意味", reading: "いみ", meaning: "의미" },
+      { id: 127, day: 1, book: "2日目", mark: "□", word: "妹", reading: "いもうと", meaning: "여동생" },
+      { id: 128, day: 1, book: "2日目", mark: "■", word: "入り口", reading: "いりぐち", meaning: "입구" },
+      { id: 129, day: 1, book: "2日目", mark: "□", word: "色", reading: "いろ", meaning: "색깔" },
+      { id: 130, day: 1, book: "2日目", mark: "□", word: "上", reading: "うえ", meaning: "위" },
+      { id: 131, day: 1, book: "2日目", mark: "■", word: "後ろ", reading: "うしろ", meaning: "뒤" },
+      { id: 132, day: 1, book: "2日目", mark: "", word: "歌", reading: "うた", meaning: "노래" },
+      { id: 133, day: 1, book: "2日目", mark: "", word: "海", reading: "うみ", meaning: "바다" },
+      { id: 134, day: 1, book: "2日目", mark: "□", word: "上着", reading: "うわぎ", meaning: "겉옷, 상의" },
+      { id: 135, day: 1, book: "2日目", mark: "□", word: "絵", reading: "え", meaning: "그림" },
+      { id: 136, day: 1, book: "2日目", mark: "□", word: "映画", reading: "えいが", meaning: "영화" },
+      { id: 137, day: 1, book: "2日目", mark: "□", word: "英語", reading: "えいご", meaning: "영어" },
+      { id: 138, day: 1, book: "2日目", mark: "□", word: "駅", reading: "えき", meaning: "역" },
+      { id: 139, day: 1, book: "2日目", mark: "□", word: "円", reading: "えん", meaning: "엔(일본 화폐)" },
+      { id: 140, day: 1, book: "2日目", mark: "", word: "鉛筆", reading: "えんぴつ", meaning: "연필" },
+      { id: 141, day: 1, book: "2日目", mark: "", word: "お母さん", reading: "おかあさん", meaning: "어머니" },
+      { id: 142, day: 1, book: "2日目", mark: "", word: "お菓子", reading: "おかし", meaning: "과자" },
+
+      { id: 143, day: 1, book: "3日目", mark: "", word: "お金", reading: "おかね", meaning: "돈" },
+      { id: 144, day: 1, book: "3日目", mark: "", word: "お客さん", reading: "おきゃくさん", meaning: "손님" },
+      { id: 145, day: 1, book: "3日目", mark: "■", word: "奥さん", reading: "おくさん", meaning: "(남의) 부인" },
+      { id: 146, day: 1, book: "3日目", mark: "■", word: "お酒", reading: "おさけ", meaning: "술" },
+      { id: 147, day: 1, book: "3日目", mark: "■", word: "お皿", reading: "おさら", meaning: "접시" },
+      { id: 148, day: 1, book: "3日目", mark: "■", word: "おじいさん", reading: "おじいさん", meaning: "할아버지" },
+      { id: 149, day: 1, book: "3日目", mark: "■", word: "おじさん", reading: "おじさん", meaning: "아저씨, 삼촌" },
+      { id: 150, day: 1, book: "3日目", mark: "■", word: "お茶", reading: "おちゃ", meaning: "차(녹차)" },
+      { id: 151, day: 1, book: "3日目", mark: "", word: "お父さん", reading: "おとうさん", meaning: "아버지" },
+      { id: 152, day: 1, book: "3日目", mark: "", word: "弟", reading: "おとうと", meaning: "남동생" },
+      { id: 153, day: 1, book: "3日目", mark: "□", word: "男", reading: "おとこ", meaning: "남자" },
+      { id: 154, day: 1, book: "3日目", mark: "■", word: "男の子", reading: "おとこのこ", meaning: "남자아이" },
+      { id: 155, day: 1, book: "3日目", mark: "■", word: "男の人", reading: "おとこのひと", meaning: "남성" },
+      { id: 156, day: 1, book: "3日目", mark: "□", word: "一昨日", reading: "おととい", meaning: "그저께" },
+      { id: 157, day: 1, book: "3日目", mark: "□", word: "一昨年", reading: "おととし", meaning: "재작년" },
+      { id: 158, day: 1, book: "3日目", mark: "□", word: "大人", reading: "おとな", meaning: "어른" },
+      { id: 159, day: 1, book: "3日目", mark: "■", word: "お腹", reading: "おなか", meaning: "배(복부)" },
+      { id: 160, day: 1, book: "3日目", mark: "■", word: "お兄さん", reading: "おにいさん", meaning: "형, 오빠" },
+      { id: 161, day: 1, book: "3日目", mark: "■", word: "お姉さん", reading: "おねえさん", meaning: "누나, 언니" },
+      { id: 162, day: 1, book: "3日目", mark: "", word: "おばあさん", reading: "おばあさん", meaning: "할머니" },
+      { id: 163, day: 1, book: "3日目", mark: "", word: "おばさん", reading: "おばさん", meaning: "아주머니, 이모" },
+      { id: 164, day: 1, book: "3日目", mark: "", word: "お風呂", reading: "おふろ", meaning: "목욕, 욕조" },
+
+      { id: 165, day: 1, book: "4日目", mark: "", word: "お弁当", reading: "おべんとう", meaning: "도시락" },
+      { id: 166, day: 1, book: "4日目", mark: "", word: "おまわりさん", reading: "おまわりさん", meaning: "경찰관(순경)" },
+      { id: 167, day: 1, book: "4日目", mark: "", word: "音楽", reading: "おんがく", meaning: "음악" },
+      { id: 168, day: 1, book: "4日目", mark: "□", word: "女", reading: "おんな", meaning: "여자" },
+      { id: 169, day: 1, book: "4日目", mark: "■", word: "女の子", reading: "おんなのこ", meaning: "여자아이" },
+      { id: 170, day: 1, book: "4日目", mark: "", word: "女の人", reading: "おんなのひと", meaning: "여성" },
+      { id: 171, day: 1, book: "4日目", mark: "□", word: "外国人", reading: "がいこくじん", meaning: "외국인" },
+      { id: 172, day: 1, book: "4日目", mark: "□", word: "会社", reading: "かいしゃ", meaning: "회사" },
+      { id: 173, day: 1, book: "4日目", mark: "", word: "会社員", reading: "かいしゃいん", meaning: "회사원" },
+      { id: 174, day: 1, book: "4日目", mark: "", word: "階段", reading: "かいだん", meaning: "계단" },
+      { id: 175, day: 1, book: "4日目", mark: "■", word: "買い物", reading: "かいもの", meaning: "쇼핑, 장보기" },
+      { id: 176, day: 1, book: "4日目", mark: "□", word: "顔", reading: "かお", meaning: "얼굴" },
+      { id: 177, day: 1, book: "4日目", mark: "■", word: "かぎ", reading: "かぎ", meaning: "열쇠" },
+      { id: 178, day: 1, book: "4日目", mark: "□", word: "学生", reading: "がくせい", meaning: "학생" },
+      { id: 179, day: 1, book: "4日目", mark: "■", word: "かさ", reading: "かさ", meaning: "우산" },
+      { id: 180, day: 1, book: "4日目", mark: "□", word: "風", reading: "かぜ", meaning: "바람" },
+      { id: 181, day: 1, book: "4日目", mark: "□", word: "風邪", reading: "かぜ", meaning: "감기" },
+      { id: 182, day: 1, book: "4日目", mark: "□", word: "家族", reading: "かぞく", meaning: "가족" },
+      { id: 183, day: 1, book: "4日目", mark: "■", word: "学校", reading: "がっこう", meaning: "학교" },
+      { id: 184, day: 1, book: "4日目", mark: "", word: "角", reading: "かど", meaning: "모퉁이" },
+
+      { id: 185, day: 1, book: "5日目", mark: "", word: "かばん", reading: "かばん", meaning: "가방" },
+      { id: 186, day: 1, book: "5日目", mark: "", word: "花瓶", reading: "かびん", meaning: "꽃병" },
+      { id: 187, day: 1, book: "5日目", mark: "□", word: "紙", reading: "かみ", meaning: "종이" },
+      { id: 188, day: 1, book: "5日目", mark: "□", word: "体", reading: "からだ", meaning: "몸, 신체" },
+      { id: 189, day: 1, book: "5日目", mark: "", word: "川", reading: "かわ", meaning: "강" },
+      { id: 190, day: 1, book: "5日目", mark: "□", word: "漢字", reading: "かんじ", meaning: "한자" },
+      { id: 191, day: 1, book: "5日目", mark: "□", word: "木", reading: "き", meaning: "나무" },
+      { id: 192, day: 1, book: "5日目", mark: "", word: "北", reading: "きた", meaning: "북쪽" },
+      { id: 193, day: 1, book: "5日目", mark: "", word: "喫茶店", reading: "きっさてん", meaning: "찻집, 카페" },
+      { id: 194, day: 1, book: "5日目", mark: "□", word: "切手", reading: "きって", meaning: "우표" },
+      { id: 195, day: 1, book: "5日目", mark: "", word: "切符", reading: "きっぷ", meaning: "표, 티켓" },
+      { id: 196, day: 1, book: "5日目", mark: "□", word: "昨日", reading: "きのう", meaning: "어제" },
+      { id: 197, day: 1, book: "5日目", mark: "□", word: "牛肉", reading: "ぎゅうにく", meaning: "소고기" },
+      { id: 198, day: 1, book: "5日目", mark: "□", word: "牛乳", reading: "ぎゅうにゅう", meaning: "우유" },
+      { id: 199, day: 1, book: "5日目", mark: "□", word: "今日", reading: "きょう", meaning: "오늘" },
+      { id: 200, day: 1, book: "5日目", mark: "□", word: "教室", reading: "きょうしつ", meaning: "교실" },
+      { id: 201, day: 1, book: "5日目", mark: "□", word: "兄弟", reading: "きょうだい", meaning: "형제" },
+      { id: 202, day: 1, book: "5日目", mark: "□", word: "去年", reading: "きょねん", meaning: "작년" },
+      { id: 203, day: 1, book: "5日目", mark: "□", word: "銀行", reading: "ぎんこう", meaning: "은행" },
+      { id: 204, day: 1, book: "5日目", mark: "", word: "薬", reading: "くすり", meaning: "약" },
+      { id: 205, day: 1, book: "5日目", mark: "", word: "果物", reading: "くだもの", meaning: "과일" },
+
+      // --- DAY 2: 6日目 ~ 10日目 ---
+      { id: 206, day: 2, book: "6日目", mark: "", word: "靴", reading: "くつ", meaning: "구두, 신발" },
+      { id: 207, day: 2, book: "6日目", mark: "", word: "靴下", reading: "くつした", meaning: "양말" },
+      { id: 208, day: 2, book: "6日目", mark: "", word: "国", reading: "くに", meaning: "나라" },
+      { id: 209, day: 2, book: "6日目", mark: "", word: "車", reading: "くるま", meaning: "자동차" },
+      { id: 210, day: 2, book: "6日目", mark: "□", word: "警官", reading: "けいかん", meaning: "경찰관" },
+      { id: 211, day: 2, book: "6日目", mark: "", word: "今朝", reading: "けさ", meaning: "오늘 아침" },
+      { id: 212, day: 2, book: "6日目", mark: "", word: "結婚", reading: "けっこん", meaning: "결혼" },
+      { id: 213, day: 2, book: "6日目", mark: "□", word: "公園", reading: "こうえん", meaning: "공원" },
+      { id: 214, day: 2, book: "6日目", mark: "", word: "紅茶", reading: "こうちゃ", meaning: "홍차" },
+      { id: 215, day: 2, book: "6日目", mark: "□", word: "交番", reading: "こうばん", meaning: "파출소" },
+      { id: 216, day: 2, book: "6日目", mark: "□", word: "声", reading: "こえ", meaning: "목소리" },
+      { id: 217, day: 2, book: "6日目", mark: "□", word: "ここ", reading: "ここ", meaning: "여기" },
+      { id: 218, day: 2, book: "6日目", mark: "□", word: "午後", reading: "ごご", meaning: "오후" },
+      { id: 219, day: 2, book: "6日目", mark: "□", word: "午前", reading: "ごぜん", meaning: "오전" },
+      { id: 220, day: 2, book: "6日目", mark: "■", word: "こちら", reading: "こちら", meaning: "이쪽, 이분" },
+      { id: 221, day: 2, book: "6日目", mark: "□", word: "今年", reading: "ことし", meaning: "올해" },
+      { id: 222, day: 2, book: "6日目", mark: "■", word: "子ども", reading: "こども", meaning: "아이, 어린이" },
+      { id: 223, day: 2, book: "6日目", mark: "□", word: "ご飯", reading: "ごはん", meaning: "밥, 식사" },
+      { id: 224, day: 2, book: "6日目", mark: "■", word: "これ", reading: "これ", meaning: "이것" },
+      { id: 225, day: 2, book: "6日目", mark: "", word: "今月", reading: "こんげつ", meaning: "이번 달" },
+      { id: 226, day: 2, book: "6日目", mark: "", word: "今週", reading: "こんしゅう", meaning: "이번 주" },
+      { id: 227, day: 2, book: "6日目", mark: "", word: "今晩", reading: "こんばん", meaning: "오늘 밤" },
+
+      { id: 228, day: 2, book: "7日目", mark: "", word: "最後", reading: "さいご", meaning: "마지막, 최후" },
+      { id: 229, day: 2, book: "7日目", mark: "", word: "財布", reading: "さいふ", meaning: "지갑" },
+      { id: 230, day: 2, book: "7日目", mark: "□", word: "魚", reading: "さかな", meaning: "물고기, 생선" },
+      { id: 231, day: 2, book: "7日目", mark: "□", word: "先", reading: "さき", meaning: "앞, 먼저" },
+      { id: 232, day: 2, book: "7日目", mark: "□", word: "作文", reading: "さくぶん", meaning: "작문" },
+      { id: 233, day: 2, book: "7日目", mark: "", word: "雑誌", reading: "ざっし", meaning: "잡지" },
+      { id: 234, day: 2, book: "7日目", mark: "□", word: "散歩", reading: "さんぽ", meaning: "산책" },
+      { id: 235, day: 2, book: "7日目", mark: "□", word: "塩", reading: "しお", meaning: "소금" },
+      { id: 236, day: 2, book: "7日目", mark: "", word: "時間", reading: "じかん", meaning: "시간" },
+      { id: 237, day: 2, book: "7日目", mark: "", word: "仕事", reading: "しごと", meaning: "일, 직업" },
+      { id: 238, day: 2, book: "7日目", mark: "□", word: "辞書", reading: "じしょ", meaning: "사전" },
+      { id: 239, day: 2, book: "7日目", mark: "□", word: "下", reading: "した", meaning: "아래" },
+      { id: 240, day: 2, book: "7日目", mark: "□", word: "写真", reading: "しゃしん", meaning: "사진" },
+      { id: 241, day: 2, book: "7日目", mark: "□", word: "宿題", reading: "しゅくだい", meaning: "숙제" },
+      { id: 242, day: 2, book: "7日目", mark: "□", word: "食堂", reading: "しょくどう", meaning: "식당" },
+      { id: 243, day: 2, book: "7日目", mark: "□", word: "新聞", reading: "しんぶん", meaning: "신문" },
+      { id: 244, day: 2, book: "7日目", mark: "□", word: "すし", reading: "すし", meaning: "초밥" },
+      { id: 245, day: 2, book: "7日目", mark: "□", word: "背", reading: "せ", meaning: "키, 등" },
+      { id: 246, day: 2, book: "7日目", mark: "□", word: "生徒", reading: "せいと", meaning: "학생(초·중·고)" },
+      { id: 247, day: 2, book: "7日目", mark: "", word: "せっけん", reading: "せっけん", meaning: "비누" },
+      { id: 248, day: 2, book: "7日目", mark: "", word: "千", reading: "せん", meaning: "천(1,000)" },
+
+      { id: 249, day: 2, book: "8日目", mark: "", word: "先月", reading: "せんげつ", meaning: "지난달" },
+      { id: 250, day: 2, book: "8日目", mark: "□", word: "先週", reading: "せんしゅう", meaning: "지난주" },
+      { id: 251, day: 2, book: "8日目", mark: "□", word: "先生", reading: "せんせい", meaning: "선생님" },
+      { id: 252, day: 2, book: "8日目", mark: "□", word: "そこ", reading: "そこ", meaning: "거기" },
+      { id: 253, day: 2, book: "8日目", mark: "□", word: "そちら", reading: "そちら", meaning: "그쪽, 그분" },
+      { id: 254, day: 2, book: "8日目", mark: "□", word: "外", reading: "そと", meaning: "밖" },
+      { id: 255, day: 2, book: "8日目", mark: "□", word: "側", reading: "そば", meaning: "곁, 옆" },
+      { id: 256, day: 2, book: "8日目", mark: "□", word: "そば", reading: "そば", meaning: "메밀국수" },
+      { id: 257, day: 2, book: "8日目", mark: "□", word: "空", reading: "そら", meaning: "하늘" },
+      { id: 258, day: 2, book: "8日目", mark: "□", word: "それ", reading: "それ", meaning: "그것" },
+      { id: 259, day: 2, book: "8日目", mark: "□", word: "大学", reading: "だいがく", meaning: "대학" },
+      { id: 260, day: 2, book: "8日目", mark: "□", word: "台所", reading: "だいどころ", meaning: "부엌" },
+      { id: 261, day: 2, book: "8日目", mark: "□", word: "建物", reading: "たてもの", meaning: "건물" },
+      { id: 262, day: 2, book: "8日目", mark: "■", word: "たばこ", reading: "たばこ", meaning: "담배" },
+      { id: 263, day: 2, book: "8日目", mark: "□", word: "食べ物", reading: "たべもの", meaning: "음식" },
+      { id: 264, day: 2, book: "8日目", mark: "□", word: "たまご", reading: "たまご", meaning: "달걀" },
+      { id: 265, day: 2, book: "8日目", mark: "■", word: "だれ", reading: "だれ", meaning: "누구" },
+      { id: 266, day: 2, book: "8日目", mark: "□", word: "誕生日", reading: "たんじょうび", meaning: "생일" },
+      { id: 267, day: 2, book: "8日目", mark: "□", word: "近く", reading: "ちかく", meaning: "근처" },
+      { id: 268, day: 2, book: "8日目", mark: "", word: "地下鉄", reading: "ちかてつ", meaning: "지하철" },
+
+      { id: 269, day: 2, book: "9日目", mark: "", word: "地図", reading: "ちず", meaning: "지도" },
+      { id: 270, day: 2, book: "9日目", mark: "", word: "父", reading: "ちち", meaning: "(나의) 아버지" },
+      { id: 271, day: 2, book: "9日目", mark: "□", word: "次", reading: "つぎ", meaning: "다음" },
+      { id: 272, day: 2, book: "9日目", mark: "□", word: "つくえ", reading: "つくえ", meaning: "책상" },
+      { id: 273, day: 2, book: "9日目", mark: "□", word: "作り方", reading: "つくりかた", meaning: "만드는 법" },
+      { id: 274, day: 2, book: "9日目", mark: "□", word: "手", reading: "て", meaning: "손" },
+      { id: 275, day: 2, book: "9日目", mark: "□", word: "手紙", reading: "てがみ", meaning: "편지" },
+      { id: 276, day: 2, book: "9日目", mark: "□", word: "出口", reading: "でぐち", meaning: "출구" },
+      { id: 277, day: 2, book: "9日目", mark: "", word: "天気", reading: "てんき", meaning: "날씨" },
+      { id: 278, day: 2, book: "9日目", mark: "□", word: "電気", reading: "でんき", meaning: "전기, 전등" },
+      { id: 279, day: 2, book: "9日目", mark: "□", word: "電車", reading: "でんしゃ", meaning: "전철" },
+      { id: 280, day: 2, book: "9日目", mark: "", word: "電話", reading: "でんわ", meaning: "전화" },
+      { id: 281, day: 2, book: "9日目", mark: "□", word: "動物", reading: "どうぶつ", meaning: "동물" },
+      { id: 282, day: 2, book: "9日目", mark: "□", word: "時計", reading: "とけい", meaning: "시계" },
+      { id: 283, day: 2, book: "9日目", mark: "□", word: "どこ", reading: "どこ", meaning: "어디" },
+      { id: 284, day: 2, book: "9日目", mark: "□", word: "ところ", reading: "ところ", meaning: "곳, 장소" },
+      { id: 285, day: 2, book: "9日目", mark: "", word: "年", reading: "とし / ねん", meaning: "해, 나이, 년" },
+      { id: 286, day: 2, book: "9日目", mark: "□", word: "図書館", reading: "としょかん", meaning: "도서관" },
+      { id: 287, day: 2, book: "9日目", mark: "■", word: "どちら", reading: "どちら", meaning: "어느 쪽, 어느 분" },
+      { id: 288, day: 2, book: "9日目", mark: "", word: "どなた", reading: "どなた", meaning: "어느 분(높임)" },
+      { id: 289, day: 2, book: "9日目", mark: "", word: "となり", reading: "となり", meaning: "옆, 이웃" },
+      { id: 290, day: 2, book: "9日目", mark: "", word: "友だち", reading: "ともだち", meaning: "친구" },
+
+      { id: 291, day: 2, book: "10日目", mark: "", word: "鳥", reading: "とり", meaning: "새" },
+      { id: 292, day: 2, book: "10日目", mark: "", word: "鶏肉", reading: "とりにく", meaning: "닭고기" },
+      { id: 293, day: 2, book: "10日目", mark: "", word: "どれ", reading: "どれ", meaning: "어느 것" },
+      { id: 294, day: 2, book: "10日目", mark: "□", word: "中", reading: "なか", meaning: "안, 속" },
+      { id: 295, day: 2, book: "10日目", mark: "□", word: "夏", reading: "なつ", meaning: "여름" },
+      { id: 296, day: 2, book: "10日目", mark: "■", word: "夏休み", reading: "なつやすみ", meaning: "여름방학" },
+      { id: 297, day: 2, book: "10日目", mark: "□", word: "何", reading: "なに / なん", meaning: "무엇" },
+      { id: 298, day: 2, book: "10日目", mark: "", word: "名前", reading: "なまえ", meaning: "이름" },
+      { id: 299, day: 2, book: "10日目", mark: "", word: "肉", reading: "にく", meaning: "고기" },
+      { id: 300, day: 2, book: "10日目", mark: "□", word: "西", reading: "にし", meaning: "서쪽" },
+      { id: 301, day: 2, book: "10日目", mark: "□", word: "日本語", reading: "にほんご", meaning: "일본어" },
+      { id: 302, day: 2, book: "10日目", mark: "", word: "日本人", reading: "にほんじん", meaning: "일본인" },
+      { id: 303, day: 2, book: "10日目", mark: "□", word: "庭", reading: "にわ", meaning: "정원, 마당" },
+      { id: 304, day: 2, book: "10日目", mark: "□", word: "猫", reading: "ねこ", meaning: "고양이" },
+      { id: 305, day: 2, book: "10日目", mark: "■", word: "飲み物", reading: "のみもの", meaning: "음료수, 마실 것" },
+      { id: 306, day: 2, book: "10日目", mark: "", word: "灰皿", reading: "はいざら", meaning: "재떨이" },
+      { id: 307, day: 2, book: "10日目", mark: "□", word: "葉書", reading: "はがき", meaning: "엽서" },
+      { id: 308, day: 2, book: "10日目", mark: "□", word: "二十歳", reading: "はたち", meaning: "스무 살" },
+
+      // --- DAY 3: 11日目 ~ 18日目 (명사 III & 수사/조수사) ---
+      { id: 309, day: 3, book: "11日目", mark: "", word: "鼻", reading: "はな", meaning: "코" },
+      { id: 310, day: 3, book: "11日目", mark: "□", word: "花", reading: "はな", meaning: "꽃" },
+      { id: 311, day: 3, book: "11日目", mark: "□", word: "話", reading: "はなし", meaning: "이야기" },
+      { id: 312, day: 3, book: "11日目", mark: "", word: "母", reading: "はは", meaning: "(나의) 어머니" },
+      { id: 313, day: 3, book: "11日目", mark: "□", word: "春", reading: "はる", meaning: "봄" },
+      { id: 314, day: 3, book: "11日目", mark: "", word: "番号", reading: "ばんごう", meaning: "번호" },
+      { id: 315, day: 3, book: "11日目", mark: "□", word: "晩ご飯", reading: "ばんごはん", meaning: "저녁밥" },
+      { id: 316, day: 3, book: "11日目", mark: "■", word: "半分", reading: "はんぶん", meaning: "절반" },
+      { id: 317, day: 3, book: "11日目", mark: "", word: "東", reading: "ひがし", meaning: "동쪽" },
+      { id: 318, day: 3, book: "11日目", mark: "□", word: "飛行機", reading: "ひこうき", meaning: "비행기" },
+      { id: 319, day: 3, book: "11日目", mark: "", word: "人", reading: "ひと", meaning: "사람" },
+      { id: 320, day: 3, book: "11日目", mark: "", word: "百", reading: "ひゃく", meaning: "백(100)" },
+      { id: 321, day: 3, book: "11日目", mark: "□", word: "百点", reading: "ひゃくてん", meaning: "백 점" },
+      { id: 322, day: 3, book: "11日目", mark: "□", word: "病院", reading: "びょういん", meaning: "병원" },
+      { id: 323, day: 3, book: "11日目", mark: "□", word: "病気", reading: "びょうき", meaning: "병, 질병" },
+      { id: 324, day: 3, book: "11日目", mark: "", word: "昼", reading: "ひる", meaning: "낮" },
+      { id: 325, day: 3, book: "11日目", mark: "■", word: "昼ご飯", reading: "ひるごはん", meaning: "점심밥" },
+      { id: 326, day: 3, book: "11日目", mark: "□", word: "服", reading: "ふく", meaning: "옷" },
+      { id: 327, day: 3, book: "11日目", mark: "", word: "冬", reading: "ふゆ", meaning: "겨울" },
+      { id: 328, day: 3, book: "11日目", mark: "", word: "部屋", reading: "へや", meaning: "방" },
+      { id: 329, day: 3, book: "11日目", mark: "", word: "勉強", reading: "べんきょう", meaning: "공부" },
+      { id: 330, day: 3, book: "11日目", mark: "", word: "方", reading: "ほう / かた", meaning: "쪽, 방향 / 분" },
+
+      { id: 331, day: 3, book: "12日目", mark: "", word: "帽子", reading: "ぼうし", meaning: "모자" },
+      { id: 332, day: 3, book: "12日目", mark: "", word: "ほか", reading: "ほか", meaning: "다른 것, 그 외" },
+      { id: 333, day: 3, book: "12日目", mark: "", word: "本", reading: "ほん", meaning: "책" },
+      { id: 334, day: 3, book: "12日目", mark: "", word: "毎朝", reading: "まいあさ", meaning: "매일 아침" },
+      { id: 335, day: 3, book: "12日目", mark: "□", word: "毎月", reading: "まいつき", meaning: "매달" },
+      { id: 336, day: 3, book: "12日目", mark: "", word: "毎週", reading: "まいしゅう", meaning: "매주" },
+      { id: 337, day: 3, book: "12日目", mark: "□", word: "毎日", reading: "まいにち", meaning: "매일" },
+      { id: 338, day: 3, book: "12日目", mark: "", word: "毎年", reading: "まいとし / まいねん", meaning: "매년" },
+      { id: 339, day: 3, book: "12日目", mark: "", word: "毎晩", reading: "まいばん", meaning: "매일 밤" },
+      { id: 340, day: 3, book: "12日目", mark: "□", word: "前", reading: "まえ", meaning: "앞, 전" },
+      { id: 341, day: 3, book: "12日目", mark: "□", word: "町", reading: "まち", meaning: "마을, 거리" },
+      { id: 342, day: 3, book: "12日目", mark: "□", word: "窓", reading: "まど", meaning: "창문" },
+      { id: 343, day: 3, book: "12日目", mark: "□", word: "右", reading: "みぎ", meaning: "오른쪽" },
+      { id: 344, day: 3, book: "12日目", mark: "□", word: "水", reading: "みず", meaning: "물" },
+      { id: 345, day: 3, book: "12日目", mark: "□", word: "店", reading: "みせ", meaning: "가게" },
+      { id: 346, day: 3, book: "12日目", mark: "", word: "道", reading: "みち", meaning: "길" },
+      { id: 347, day: 3, book: "12日目", mark: "□", word: "緑", reading: "みどり", meaning: "초록색" },
+      { id: 348, day: 3, book: "12日目", mark: "■", word: "みなさん", reading: "みなさん", meaning: "여러분" },
+      { id: 349, day: 3, book: "12日目", mark: "□", word: "南", reading: "みなみ", meaning: "남쪽" },
+      { id: 350, day: 3, book: "12日目", mark: "", word: "耳", reading: "みみ", meaning: "귀" },
+
+      { id: 351, day: 3, book: "13日目", mark: "■", word: "みんな", reading: "みんな", meaning: "모두" },
+      { id: 352, day: 3, book: "13日目", mark: "□", word: "目", reading: "め", meaning: "눈" },
+      { id: 353, day: 3, book: "13日目", mark: "", word: "めがね", reading: "めがね", meaning: "안경" },
+      { id: 354, day: 3, book: "13日目", mark: "", word: "物", reading: "もの", meaning: "물건" },
+      { id: 355, day: 3, book: "13日目", mark: "□", word: "門", reading: "もん", meaning: "문, 대문" },
+      { id: 356, day: 3, book: "13日目", mark: "", word: "問題", reading: "もんだい", meaning: "문제" },
+      { id: 357, day: 3, book: "13日目", mark: "□", word: "八百屋", reading: "やおや", meaning: "채소가게" },
+      { id: 358, day: 3, book: "13日目", mark: "", word: "野菜", reading: "やさい", meaning: "채소, 야채" },
+      { id: 359, day: 3, book: "13日目", mark: "", word: "休み", reading: "やすみ", meaning: "휴식, 휴일, 방학" },
+      { id: 360, day: 3, book: "13日目", mark: "", word: "山", reading: "やま", meaning: "산" },
+      { id: 361, day: 3, book: "13日目", mark: "■", word: "夕方", reading: "ゆうがた", meaning: "저녁 무렵" },
+      { id: 362, day: 3, book: "13日目", mark: "□", word: "夕飯", reading: "ゆうはん", meaning: "저녁밥" },
+      { id: 363, day: 3, book: "13日目", mark: "□", word: "雪", reading: "ゆき", meaning: "눈(설)" },
+      { id: 364, day: 3, book: "13日目", mark: "□", word: "洋服", reading: "ようふく", meaning: "양복, 옷" },
+      { id: 365, day: 3, book: "13日目", mark: "□", word: "横", reading: "よこ", meaning: "옆, 가로" },
+      { id: 366, day: 3, book: "13日目", mark: "□", word: "夜", reading: "よる", meaning: "밤" },
+      { id: 367, day: 3, book: "13日目", mark: "□", word: "来月", reading: "らいげつ", meaning: "다음 달" },
+      { id: 368, day: 3, book: "13日目", mark: "□", word: "来週", reading: "らいしゅう", meaning: "다음 주" },
+      { id: 369, day: 3, book: "13日目", mark: "□", word: "来年", reading: "らいねん", meaning: "내년" },
+      { id: 370, day: 3, book: "13日目", mark: "", word: "留学生", reading: "りゅうがくせい", meaning: "유학생" },
+      { id: 371, day: 3, book: "13日目", mark: "", word: "料理", reading: "りょうり", meaning: "요리" },
+      { id: 372, day: 3, book: "13日目", mark: "", word: "練習", reading: "れんしゅう", meaning: "연습" },
+      { id: 373, day: 3, book: "13日目", mark: "", word: "私", reading: "わたし", meaning: "나, 저" },
+
+      { id: 374, day: 3, book: "14日目", mark: "★", word: "一つ〜十 (~つ)", reading: "ひとつ・ふたつ・みっつ・よっつ・いつつ・むっつ・ななつ・やっつ・ここのつ・とお", meaning: "1개~10개 (고유어)" },
+      { id: 375, day: 3, book: "14日目", mark: "★", word: "一個〜十個 (~個)", reading: "いっこ・にこ・さんこ・よんこ・ごこ・ろっこ・ななこ・はっこ・きゅうこ・じゅっこ", meaning: "1개~10개 (작은 사물)" },
+      { id: 376, day: 3, book: "14日目", mark: "★", word: "一階〜十階 (~階)", reading: "いっかい・にかい・さんがい・よんかい・ごかい・ろっかい・ななかい・はっかい・きゅうかい・じゅっかい", meaning: "1층~10층 (何階: なんがい)" },
+      { id: 377, day: 3, book: "15日目", mark: "★", word: "一回〜十回 (~回)", reading: "いっかい・にかい・さんかい・よんかい・ごかい・ろっかい・ななかい・はっかい・きゅうかい・じゅっかい", meaning: "1회~10회 (何回: なんかい)" },
+      { id: 378, day: 3, book: "15日目", mark: "★", word: "一番〜十番 (~番)", reading: "いちばん・にばん・さんばん・よんばん・ごばん・ろくばん・ななばん・はちばん・きゅうばん・じゅうばん", meaning: "1번~10번 (何番: なんばん)" },
+      { id: 379, day: 3, book: "15日目", mark: "★", word: "一円〜十円 (~円)", reading: "いちえん・にえん・さんえん・よえん・ごえん・ろくえん・ななえん・はちえん・きゅうえん・じゅうえん", meaning: "1엔~10엔 (4엔: よえん)" },
+      { id: 380, day: 3, book: "16日目", mark: "★", word: "一月〜十二月 (~月)", reading: "いちがつ・にがつ・さんがつ・しがつ・ごがつ・ろくがつ・しちがつ・はちがつ・くがつ・じゅうがつ・じゅういちがつ・じゅうにがつ", meaning: "1월~12월 (4·7·9월 주의)" },
+      { id: 381, day: 3, book: "16日目", mark: "★", word: "1日〜10日 (~日)", reading: "ついたち・ふつか・みっか・よっか・いつか・むいか・なのか・ようか・ここのか・とおか", meaning: "1일~10일 (특수 날짜 읽기)" },
+      { id: 382, day: 3, book: "16日目", mark: "★", word: "14日・20日・24日", reading: "じゅうよっか・はつか・にじゅうよっか", meaning: "14일, 20일, 24일" },
+      { id: 383, day: 3, book: "16日目", mark: "★", word: "一時〜十二時 (~時)", reading: "いちじ・にじ・さんじ・よじ・ごじ・ろくじ・しちじ・はちじ・くじ・じゅうじ・じゅういちじ・じゅうにじ", meaning: "1시~12시 (4·7·9시 주의)" },
+      { id: 384, day: 3, book: "17日目", mark: "★", word: "一分〜十分 (~分)", reading: "いっぷん・にふん・さんぷん・よんぷん・ごふん・ろっぷん・ななふん・はっぷん・きゅうふん・じゅっぷん", meaning: "1분~10분 (ふん/ぷん)" },
+      { id: 385, day: 3, book: "17日目", mark: "★", word: "日〜土曜日 (~曜日)", reading: "にちようび・げつようび・かようび・すいようび・もくようび・きんようび・どようび", meaning: "일요일~토요일" },
+      { id: 386, day: 3, book: "17日目", mark: "★", word: "一杯〜十杯 (~杯)", reading: "いっぱい・にはい・さんばい・よんはい・ごはい・ろっぱい・ななはい・はっぱい・きゅうはい・じゅっぱい", meaning: "1잔~10잔 (3잔: さんばい)" },
+      { id: 387, day: 3, book: "18日目", mark: "★", word: "一本〜十本 (~本)", reading: "いっぽん・にほん・さんぼん・よんほん・ごほん・ろっぽん・ななほん・はっぽん・きゅうほん・じゅっぽん", meaning: "1자루~10자루 (3본: さんぼん)" },
+      { id: 388, day: 3, book: "18日目", mark: "★", word: "一枚〜十枚 (~枚)", reading: "いちまい・にまい・さんまい・よんまい・ごまい・ろくまい・ななまい・はちまい・きゅうまい・じゅうまい", meaning: "1장~10장" },
+      { id: 389, day: 3, book: "18日目", mark: "★", word: "一人〜十人 (~人)", reading: "ひとり・ふたり・さんにん・よにん・ごにん・ろくにん・しちにん・はちにん・きゅうにん・じゅうにん", meaning: "1명~10명 (1·2·4명 주의)" },
+      { id: 390, day: 3, book: "18日目", mark: "★", word: "一匹〜十匹 (~匹)", reading: "いっぴき・にひき・さんびき・よんひき・ごひき・ろっぴき・ななひき・はっぴき・きゅうひき・じゅっぴき", meaning: "1마리~10마리 (3마리: さんびき)" },
+
+      // --- DAY 4: 19日目 ~ 21日目 (필수 동사) ---
+      { id: 401, day: 4, book: "19日目", mark: "", word: "会う", reading: "あう", meaning: "만나다" },
+      { id: 402, day: 4, book: "19日目", mark: "", word: "上がる", reading: "あがる", meaning: "오르다, 올라가다" },
+      { id: 403, day: 4, book: "19日目", mark: "", word: "開く", reading: "あく", meaning: "(문 등이) 열리다" },
+      { id: 404, day: 4, book: "19日目", mark: "", word: "開ける", reading: "あける", meaning: "(문 등을) 열다" },
+      { id: 405, day: 4, book: "19日目", mark: "□", word: "上げる", reading: "あげる", meaning: "올리다, 주다" },
+      { id: 406, day: 4, book: "19日目", mark: "", word: "あげる", reading: "あげる", meaning: "주다" },
+      { id: 407, day: 4, book: "19日目", mark: "■", word: "遊ぶ", reading: "あそぶ", meaning: "놀다" },
+      { id: 408, day: 4, book: "19日目", mark: "■", word: "あびる", reading: "あびる", meaning: "(샤워 등을) 하다" },
+      { id: 409, day: 4, book: "19日目", mark: "", word: "洗う", reading: "あらう", meaning: "씻다" },
+      { id: 410, day: 4, book: "19日目", mark: "■", word: "ある", reading: "ある", meaning: "(사물이) 있다" },
+      { id: 411, day: 4, book: "19日目", mark: "■", word: "歩く", reading: "あるく", meaning: "걷다" },
+      { id: 412, day: 4, book: "19日目", mark: "■", word: "言う", reading: "いう", meaning: "말하다" },
+      { id: 413, day: 4, book: "19日目", mark: "■", word: "行く", reading: "いく", meaning: "가다" },
+      { id: 414, day: 4, book: "19日目", mark: "□", word: "要る", reading: "いる", meaning: "필요하다 (1그룹)" },
+      { id: 415, day: 4, book: "19日目", mark: "□", word: "いる", reading: "いる", meaning: "(사람·동물이) 있다 (2그룹)" },
+      { id: 416, day: 4, book: "19日目", mark: "■", word: "入れる", reading: "いれる", meaning: "넣다" },
+      { id: 417, day: 4, book: "19日目", mark: "■", word: "歌う", reading: "うたう", meaning: "노래하다" },
+      { id: 418, day: 4, book: "19日目", mark: "■", word: "生まれる", reading: "うまれる", meaning: "태어나다" },
+      { id: 419, day: 4, book: "19日目", mark: "■", word: "売る", reading: "うる", meaning: "팔다" },
+      { id: 420, day: 4, book: "19日目", mark: "", word: "起きる", reading: "おきる", meaning: "일어나다" },
+      { id: 421, day: 4, book: "19日目", mark: "", word: "置く", reading: "おく", meaning: "두다, 놓다" },
+      { id: 422, day: 4, book: "19日目", mark: "", word: "教える", reading: "おしえる", meaning: "가르치다, 알려주다" },
+      { id: 423, day: 4, book: "19日目", mark: "", word: "押す", reading: "おす", meaning: "누르다, 밀다" },
+      { id: 424, day: 4, book: "19日目", mark: "", word: "覚える", reading: "おぼえる", meaning: "외우다, 기억하다" },
+
+      { id: 425, day: 4, book: "20日目", mark: "", word: "泳ぐ", reading: "およぐ", meaning: "수영하다" },
+      { id: 426, day: 4, book: "20日目", mark: "", word: "降りる", reading: "おりる", meaning: "(차·산에서) 내리다" },
+      { id: 427, day: 4, book: "20日目", mark: "", word: "終わる", reading: "おわる", meaning: "끝나다" },
+      { id: 428, day: 4, book: "20日目", mark: "■", word: "買う", reading: "かう", meaning: "사다" },
+      { id: 429, day: 4, book: "20日目", mark: "□", word: "返す", reading: "かえす", meaning: "돌려주다" },
+      { id: 430, day: 4, book: "20日目", mark: "", word: "帰る", reading: "かえる", meaning: "돌아가다, 귀가하다" },
+      { id: 431, day: 4, book: "20日目", mark: "■", word: "かかる", reading: "かかる", meaning: "(시간·돈이) 걸리다" },
+      { id: 432, day: 4, book: "20日目", mark: "□", word: "書く", reading: "かく", meaning: "쓰다, 그리다" },
+      { id: 433, day: 4, book: "20日目", mark: "", word: "貸す", reading: "かす", meaning: "빌려주다" },
+      { id: 434, day: 4, book: "20日目", mark: "■", word: "かぶる", reading: "かぶる", meaning: "(모자를) 쓰다" },
+      { id: 435, day: 4, book: "20日目", mark: "□", word: "借りる", reading: "かりる", meaning: "빌리다" },
+      { id: 436, day: 4, book: "20日目", mark: "■", word: "消える", reading: "きえる", meaning: "꺼지다, 사라지다" },
+      { id: 437, day: 4, book: "20日目", mark: "□", word: "聞く", reading: "きく", meaning: "듣다, 묻다" },
+      { id: 438, day: 4, book: "20日目", mark: "□", word: "来る", reading: "くる", meaning: "오다" },
+      { id: 439, day: 4, book: "20日目", mark: "■", word: "消す", reading: "けす", meaning: "끄다, 지우다" },
+      { id: 440, day: 4, book: "20日目", mark: "■", word: "答える", reading: "こたえる", meaning: "대답하다" },
+      { id: 441, day: 4, book: "20日目", mark: "■", word: "困る", reading: "こまる", meaning: "곤란하다" },
+      { id: 442, day: 4, book: "20日目", mark: "□", word: "咲く", reading: "さく", meaning: "(꽃이) 피다" },
+      { id: 443, day: 4, book: "20日目", mark: "■", word: "死ぬ", reading: "しぬ", meaning: "죽다" },
+      { id: 444, day: 4, book: "20日目", mark: "", word: "閉まる", reading: "しまる", meaning: "닫히다" },
+      { id: 445, day: 4, book: "20日目", mark: "", word: "締める", reading: "しめる", meaning: "매다, 조이다" },
+      { id: 446, day: 4, book: "20日目", mark: "", word: "閉める", reading: "しめる", meaning: "닫다" },
+      { id: 447, day: 4, book: "20日目", mark: "", word: "吸う", reading: "すう", meaning: "(담배를) 피우다, 마시다" },
+      { id: 448, day: 4, book: "20日目", mark: "□", word: "住む", reading: "すむ", meaning: "살다, 거주하다" },
+      { id: 449, day: 4, book: "20日目", mark: "□", word: "する", reading: "する", meaning: "하다" },
+      { id: 450, day: 4, book: "20日目", mark: "", word: "座る", reading: "すわる", meaning: "앉다" },
+
+      { id: 451, day: 4, book: "21日目", mark: "", word: "出す", reading: "だす", meaning: "내다, 제출하다" },
+      { id: 452, day: 4, book: "21日目", mark: "", word: "立つ", reading: "たつ", meaning: "서다, 일어서다" },
+      { id: 453, day: 4, book: "21日目", mark: "", word: "食べる", reading: "たべる", meaning: "먹다" },
+      { id: 454, day: 4, book: "21日目", mark: "□", word: "使う", reading: "つかう", meaning: "쓰다, 사용하다" },
+      { id: 455, day: 4, book: "21日目", mark: "□", word: "作る", reading: "つくる", meaning: "만들다" },
+      { id: 456, day: 4, book: "21日目", mark: "■", word: "出かける", reading: "でかける", meaning: "외출하다" },
+      { id: 457, day: 4, book: "21日目", mark: "■", word: "出る", reading: "でる", meaning: "나가다, 나오다" },
+      { id: 458, day: 4, book: "21日目", mark: "■", word: "飛ぶ", reading: "とぶ", meaning: "날다" },
+      { id: 459, day: 4, book: "21日目", mark: "", word: "撮る", reading: "とる", meaning: "(사진을) 찍다" },
+      { id: 460, day: 4, book: "21日目", mark: "", word: "習う", reading: "ならう", meaning: "배우다" },
+      { id: 461, day: 4, book: "21日目", mark: "■", word: "並べる", reading: "ならべる", meaning: "나란히 놓다" },
+      { id: 462, day: 4, book: "21日目", mark: "■", word: "寝る", reading: "ねる", meaning: "자다, 눕다" },
+      { id: 463, day: 4, book: "21日目", mark: "■", word: "登る", reading: "のぼる", meaning: "오르다, 등산하다" },
+      { id: 464, day: 4, book: "21日目", mark: "■", word: "飲む", reading: "のむ", meaning: "마시다" },
+      { id: 465, day: 4, book: "21日目", mark: "■", word: "乗る", reading: "のる", meaning: "타다" },
+      { id: 466, day: 4, book: "21日目", mark: "□", word: "入る", reading: "はいる", meaning: "들어가다" },
+      { id: 467, day: 4, book: "21日目", mark: "■", word: "始まる", reading: "はじまる", meaning: "시작되다" },
+      { id: 468, day: 4, book: "21日目", mark: "■", word: "話す", reading: "はなす", meaning: "이야기하다, 말하다" },
+      { id: 469, day: 4, book: "21日目", mark: "□", word: "弾く", reading: "ひく", meaning: "(악기를) 연주하다" },
+      { id: 470, day: 4, book: "21日目", mark: "", word: "降る", reading: "ふる", meaning: "(비·눈이) 내리다" },
+      { id: 471, day: 4, book: "21日目", mark: "", word: "曲がる", reading: "まがる", meaning: "돌다, 구부러지다" },
+      { id: 472, day: 4, book: "21日目", mark: "", word: "待つ", reading: "まつ", meaning: "기다리다" },
+      { id: 473, day: 4, book: "21日目", mark: "", word: "磨く", reading: "みがく", meaning: "닦다" },
+      { id: 474, day: 4, book: "21日目", mark: "■", word: "見せる", reading: "みせる", meaning: "보여주다" },
+      { id: 475, day: 4, book: "21日目", mark: "■", word: "見る", reading: "みる", meaning: "보다" },
+      { id: 476, day: 4, book: "21日目", mark: "■", word: "持つ", reading: "もつ", meaning: "들다, 가지다" },
+      { id: 477, day: 4, book: "21日目", mark: "", word: "もらう", reading: "もらう", meaning: "받다" },
+      { id: 478, day: 4, book: "21日目", mark: "□", word: "休む", reading: "やすむ", meaning: "쉬다, 결석하다" },
+      { id: 479, day: 4, book: "21日目", mark: "", word: "呼ぶ", reading: "よぶ", meaning: "부르다" },
+      { id: 480, day: 4, book: "21日目", mark: "", word: "読む", reading: "よむ", meaning: "읽다" },
+      { id: 481, day: 4, book: "21日目", mark: "■", word: "分かる", reading: "わかる", meaning: "알다, 이해하다" },
+
+      // --- DAY 5: 22日目 ~ 25日目 (い/な 형용사) ---
+      { id: 501, day: 5, book: "22日目", mark: "", word: "青い", reading: "あおい", meaning: "파랗다" },
+      { id: 502, day: 5, book: "22日目", mark: "", word: "赤い", reading: "あかい", meaning: "빨갛다" },
+      { id: 503, day: 5, book: "22日目", mark: "", word: "明るい", reading: "あかるい", meaning: "밝다" },
+      { id: 504, day: 5, book: "22日目", mark: "■", word: "暖かい", reading: "あたたかい", meaning: "따뜻하다" },
+      { id: 505, day: 5, book: "22日目", mark: "■", word: "新しい", reading: "あたらしい", meaning: "새롭다" },
+      { id: 506, day: 5, book: "22日目", mark: "□", word: "暑い", reading: "あつい", meaning: "(날씨가) 덥다" },
+      { id: 507, day: 5, book: "22日目", mark: "■", word: "危ない", reading: "あぶない", meaning: "위험하다" },
+      { id: 508, day: 5, book: "22日目", mark: "□", word: "甘い", reading: "あまい", meaning: "달다" },
+      { id: 509, day: 5, book: "22日目", mark: "", word: "いい / よい", reading: "いい / よい", meaning: "좋다" },
+      { id: 510, day: 5, book: "22日目", mark: "■", word: "忙しい", reading: "いそがしい", meaning: "바쁘다" },
+      { id: 511, day: 5, book: "22日目", mark: "■", word: "痛い", reading: "いたい", meaning: "아프다" },
+      { id: 512, day: 5, book: "22日目", mark: "■", word: "薄い", reading: "うすい", meaning: "얇다, 싱겁다" },
+      { id: 513, day: 5, book: "22日目", mark: "■", word: "うるさい", reading: "うるさい", meaning: "시끄럽다" },
+      { id: 514, day: 5, book: "22日目", mark: "■", word: "おいしい", reading: "おいしい", meaning: "맛있다" },
+      { id: 515, day: 5, book: "22日目", mark: "■", word: "多い", reading: "おおい", meaning: "많다" },
+      { id: 516, day: 5, book: "22日目", mark: "□", word: "大きい", reading: "おおきい", meaning: "크다" },
+      { id: 517, day: 5, book: "22日目", mark: "■", word: "遅い", reading: "おそい", meaning: "늦다, 느리다" },
+      { id: 518, day: 5, book: "22日目", mark: "□", word: "重い", reading: "おもい", meaning: "무겁다" },
+      { id: 519, day: 5, book: "22日目", mark: "■", word: "おもしろい", reading: "おもしろい", meaning: "재미있다" },
+      { id: 520, day: 5, book: "22日目", mark: "", word: "辛い", reading: "からい", meaning: "맵다, 짜다" },
+      { id: 521, day: 5, book: "22日目", mark: "", word: "軽い", reading: "かるい", meaning: "가볍다" },
+      { id: 522, day: 5, book: "22日目", mark: "", word: "かわいい", reading: "かわいい", meaning: "귀엽다" },
+      { id: 523, day: 5, book: "22日目", mark: "", word: "黄色い", reading: "きいろい", meaning: "노랗다" },
+      { id: 524, day: 5, book: "22日目", mark: "", word: "汚い", reading: "きたない", meaning: "더럽다" },
+
+      { id: 525, day: 5, book: "23日目", mark: "", word: "暗い", reading: "くらい", meaning: "어둡다" },
+      { id: 526, day: 5, book: "23日目", mark: "", word: "黒い", reading: "くろい", meaning: "검다" },
+      { id: 527, day: 5, book: "23日目", mark: "", word: "寒い", reading: "さむい", meaning: "(날씨가) 춥다" },
+      { id: 528, day: 5, book: "23日目", mark: "□", word: "白い", reading: "しろい", meaning: "하얗다" },
+      { id: 529, day: 5, book: "23日目", mark: "■", word: "少ない", reading: "すくない", meaning: "적다" },
+      { id: 530, day: 5, book: "23日目", mark: "■", word: "狭い", reading: "せまい", meaning: "좁다" },
+      { id: 531, day: 5, book: "23日目", mark: "■", word: "高い", reading: "たかい", meaning: "높다, 비싸다" },
+      { id: 532, day: 5, book: "23日目", mark: "■", word: "楽しい", reading: "たのしい", meaning: "즐겁다" },
+      { id: 533, day: 5, book: "23日目", mark: "", word: "小さい", reading: "ちいさい", meaning: "작다" },
+      { id: 534, day: 5, book: "23日目", mark: "", word: "近い", reading: "ちかい", meaning: "가깝다" },
+      { id: 535, day: 5, book: "23日目", mark: "□", word: "つまらない", reading: "つまらない", meaning: "재미없다, 시시하다" },
+      { id: 536, day: 5, book: "23日目", mark: "", word: "強い", reading: "つよい", meaning: "강하다" },
+
+      { id: 537, day: 5, book: "24日目", mark: "", word: "遠い", reading: "とおい", meaning: "멀다" },
+      { id: 538, day: 5, book: "24日目", mark: "□", word: "ない", reading: "ない", meaning: "없다" },
+      { id: 539, day: 5, book: "24日目", mark: "", word: "長い", reading: "ながい", meaning: "길다" },
+      { id: 540, day: 5, book: "24日目", mark: "", word: "はやい", reading: "はやい", meaning: "빠르다, 이르다" },
+      { id: 541, day: 5, book: "24日目", mark: "■", word: "低い", reading: "ひくい", meaning: "낮다" },
+      { id: 542, day: 5, book: "24日目", mark: "■", word: "広い", reading: "ひろい", meaning: "넓다" },
+      { id: 543, day: 5, book: "24日目", mark: "■", word: "古い", reading: "ふるい", meaning: "오래되다, 낡다" },
+      { id: 544, day: 5, book: "24日目", mark: "■", word: "まずい", reading: "まずい", meaning: "맛없다" },
+      { id: 545, day: 5, book: "24日目", mark: "", word: "丸い", reading: "まるい", meaning: "둥글다" },
+      { id: 546, day: 5, book: "24日目", mark: "■", word: "短い", reading: "みじかい", meaning: "짧다" },
+      { id: 547, day: 5, book: "24日目", mark: "■", word: "難しい", reading: "むずかしい", meaning: "어렵다" },
+      { id: 548, day: 5, book: "24日目", mark: "■", word: "安い", reading: "やすい", meaning: "싸다" },
+      { id: 549, day: 5, book: "24日目", mark: "■", word: "弱い", reading: "よわい", meaning: "약하다" },
+      { id: 550, day: 5, book: "24日目", mark: "■", word: "若い", reading: "わかい", meaning: "젊다" },
+      { id: 551, day: 5, book: "24日目", mark: "", word: "悪い", reading: "わるい", meaning: "나쁘다" },
+
+      { id: 552, day: 5, book: "25日目", mark: "", word: "あんな", reading: "あんな", meaning: "저런" },
+      { id: 553, day: 5, book: "25日目", mark: "", word: "いやな", reading: "いやな", meaning: "싫은" },
+      { id: 554, day: 5, book: "25日目", mark: "", word: "いろいろな", reading: "いろいろな", meaning: "여러 가지의" },
+      { id: 555, day: 5, book: "25日目", mark: "□", word: "大きな", reading: "おおきな", meaning: "큰 (연체사)" },
+      { id: 556, day: 5, book: "25日目", mark: "■", word: "同じな", reading: "おなじ(な)", meaning: "같은" },
+      { id: 557, day: 5, book: "25日目", mark: "", word: "簡単な", reading: "かんたんな", meaning: "간단한" },
+      { id: 558, day: 5, book: "25日目", mark: "■", word: "きらいな", reading: "きらいな", meaning: "싫어하는" },
+      { id: 559, day: 5, book: "25日目", mark: "■", word: "きれいな", reading: "きれいな", meaning: "예쁜, 깨끗한" },
+      { id: 560, day: 5, book: "25日目", mark: "", word: "元気な", reading: "げんきな", meaning: "건강한, 활기찬" },
+      { id: 561, day: 5, book: "25日目", mark: "■", word: "こんな", reading: "こんな", meaning: "이런" },
+      { id: 562, day: 5, book: "25日目", mark: "■", word: "静かな", reading: "しずかな", meaning: "조용한" },
+      { id: 563, day: 5, book: "25日目", mark: "□", word: "上手な", reading: "じょうずな", meaning: "잘하는, 능숙한" },
+      { id: 564, day: 5, book: "25日目", mark: "■", word: "丈夫な", reading: "じょうぶな", meaning: "튼튼한" },
+      { id: 565, day: 5, book: "25日目", mark: "■", word: "好きな", reading: "すきな", meaning: "좋아하는" },
+      { id: 566, day: 5, book: "25日目", mark: "□", word: "そんな", reading: "そんな", meaning: "그런" },
+      { id: 567, day: 5, book: "25日目", mark: "■", word: "大丈夫な", reading: "だいじょうぶな", meaning: "괜찮은" },
+      { id: 568, day: 5, book: "25日目", mark: "■", word: "大好きな", reading: "だいすきな", meaning: "매우 좋아하는" },
+      { id: 569, day: 5, book: "25日目", mark: "■", word: "大変な", reading: "たいへんな", meaning: "큰일인, 힘든" },
+      { id: 570, day: 5, book: "25日目", mark: "■", word: "小さな", reading: "ちいさな", meaning: "작은 (연체사)" },
+      { id: 571, day: 5, book: "25日目", mark: "", word: "どんな", reading: "どんな", meaning: "어떤" },
+      { id: 572, day: 5, book: "25日目", mark: "", word: "にぎやかな", reading: "にぎやかな", meaning: "번화한, 활기찬" },
+      { id: 573, day: 5, book: "25日目", mark: "", word: "ひまな", reading: "ひまな", meaning: "한가한" },
+      { id: 574, day: 5, book: "25日目", mark: "", word: "便利な", reading: "べんりな", meaning: "편리한" },
+      { id: 575, day: 5, book: "25日目", mark: "", word: "有名な", reading: "ゆうめいな", meaning: "유명한" },
+
+      // --- DAY 6: 26日目 ~ 29日目 (부사 & 외래어) ---
+      { id: 601, day: 6, book: "26日目", mark: "", word: "あまり", reading: "あまり", meaning: "그다지 (+부정)" },
+      { id: 602, day: 6, book: "26日目", mark: "□", word: "一番", reading: "いちばん", meaning: "가장, 제일" },
+      { id: 603, day: 6, book: "26日目", mark: "", word: "いっしょに", reading: "いっしょに", meaning: "함께, 같이" },
+      { id: 604, day: 6, book: "26日目", mark: "", word: "いつも", reading: "いつも", meaning: "언제나, 항상" },
+      { id: 605, day: 6, book: "26日目", mark: "■", word: "おおぜい", reading: "おおぜい", meaning: "(사람이) 많이" },
+      { id: 606, day: 6, book: "26日目", mark: "■", word: "すぐ", reading: "すぐ", meaning: "곧, 바로" },
+      { id: 607, day: 6, book: "26日目", mark: "■", word: "少し", reading: "すこし", meaning: "조금" },
+      { id: 608, day: 6, book: "26日目", mark: "□", word: "全部", reading: "ぜんぶ", meaning: "전부" },
+      { id: 609, day: 6, book: "26日目", mark: "■", word: "たいへん", reading: "たいへん", meaning: "매우, 대단히" },
+      { id: 610, day: 6, book: "26日目", mark: "■", word: "たくさん", reading: "たくさん", meaning: "많이" },
+      { id: 611, day: 6, book: "26日目", mark: "■", word: "だんだん", reading: "だんだん", meaning: "점점" },
+      { id: 612, day: 6, book: "26日目", mark: "■", word: "ちょっと", reading: "ちょっと", meaning: "잠깐, 조금" },
+      { id: 613, day: 6, book: "26日目", mark: "□", word: "どう", reading: "どう", meaning: "어떻게" },
+      { id: 614, day: 6, book: "26日目", mark: "□", word: "どうして", reading: "どうして", meaning: "어째서, 왜" },
+      { id: 615, day: 6, book: "26日目", mark: "□", word: "どうぞ", reading: "どうぞ", meaning: "부디, 어서" },
+      { id: 616, day: 6, book: "26日目", mark: "□", word: "どうも", reading: "どうも", meaning: "매우, 정말" },
+      { id: 617, day: 6, book: "26日目", mark: "□", word: "時々", reading: "ときどき", meaning: "때때로, 가끔" },
+      { id: 618, day: 6, book: "26日目", mark: "□", word: "とても", reading: "とても", meaning: "매우, 아주" },
+      { id: 619, day: 6, book: "26日目", mark: "□", word: "なぜ", reading: "なぜ", meaning: "왜" },
+      { id: 620, day: 6, book: "26日目", mark: "", word: "また", reading: "また", meaning: "또, 다시" },
+      { id: 621, day: 6, book: "26日目", mark: "", word: "まだ", reading: "まだ", meaning: "아직" },
+      { id: 622, day: 6, book: "26日目", mark: "", word: "まっすぐ", reading: "まっすぐ", meaning: "똑바로, 곧장" },
+      { id: 623, day: 6, book: "26日目", mark: "", word: "もう一度", reading: "もういちど", meaning: "한 번 더" },
+      { id: 624, day: 6, book: "26日目", mark: "□", word: "もっと", reading: "もっと", meaning: "더, 더욱" },
+      { id: 625, day: 6, book: "26日目", mark: "■", word: "ゆっくり", reading: "ゆっくり", meaning: "천천히, 푹" },
+
+      { id: 626, day: 6, book: "27日目", mark: "■", word: "あの", reading: "あの", meaning: "저~" },
+      { id: 627, day: 6, book: "27日目", mark: "", word: "この", reading: "この", meaning: "이~" },
+      { id: 628, day: 6, book: "27日目", mark: "□", word: "その", reading: "その", meaning: "그~" },
+      { id: 629, day: 6, book: "27日目", mark: "■", word: "どの", reading: "どの", meaning: "어느~" },
+      { id: 630, day: 6, book: "27日目", mark: "□", word: "〜くらい/ぐらい", reading: "〜くらい/ぐらい", meaning: "~정도, ~쯤" },
+      { id: 631, day: 6, book: "27日目", mark: "", word: "〜ずつ", reading: "〜ずつ", meaning: "~씩" },
+      { id: 632, day: 6, book: "27日目", mark: "□", word: "〜だけ", reading: "〜だけ", meaning: "~만, ~뿐" },
+      { id: 633, day: 6, book: "27日目", mark: "□", word: "でも", reading: "でも", meaning: "그러나, 하지만" },
+      { id: 634, day: 6, book: "27日目", mark: "", word: "アパート", reading: "あぱーと", meaning: "아파트(연립주택)" },
+      { id: 635, day: 6, book: "27日目", mark: "■", word: "エレベーター", reading: "えれべーたー", meaning: "엘리베이터" },
+      { id: 636, day: 6, book: "27日目", mark: "■", word: "カップ", reading: "かっぷ", meaning: "컵(손잡이 있는 컵)" },
+      { id: 637, day: 6, book: "27日目", mark: "■", word: "カメラ", reading: "かめら", meaning: "카메라" },
+      { id: 638, day: 6, book: "27日目", mark: "■", word: "カレンダー", reading: "かれんだー", meaning: "달력" },
+      { id: 639, day: 6, book: "27日目", mark: "■", word: "ギター", reading: "ぎたー", meaning: "기타" },
+      { id: 640, day: 6, book: "27日目", mark: "□", word: "クラス", reading: "くらす", meaning: "반, 클래스" },
+      { id: 641, day: 6, book: "27日目", mark: "■", word: "グラス", reading: "ぐらす", meaning: "유리잔" },
+      { id: 642, day: 6, book: "27日目", mark: "□", word: "コート", reading: "こーと", meaning: "코트" },
+      { id: 643, day: 6, book: "27日目", mark: "□", word: "コーヒー", reading: "こーひー", meaning: "커피" },
+      { id: 644, day: 6, book: "27日目", mark: "□", word: "コップ", reading: "こっぷ", meaning: "컵" },
+      { id: 645, day: 6, book: "27日目", mark: "", word: "コピー", reading: "こぴー", meaning: "복사" },
+
+      { id: 646, day: 6, book: "28日目", mark: "", word: "シャツ", reading: "しゃつ", meaning: "셔츠" },
+      { id: 647, day: 6, book: "28日目", mark: "", word: "シャワー", reading: "しゃわー", meaning: "샤워" },
+      { id: 648, day: 6, book: "28日目", mark: "■", word: "スカート", reading: "すかーと", meaning: "스커트, 치마" },
+      { id: 649, day: 6, book: "28日目", mark: "■", word: "ストーブ", reading: "すとーぶ", meaning: "난로" },
+      { id: 650, day: 6, book: "28日目", mark: "■", word: "スプーン", reading: "すぷーん", meaning: "숟가락" },
+      { id: 651, day: 6, book: "28日目", mark: "■", word: "スポーツ", reading: "すぽーつ", meaning: "스포츠" },
+      { id: 652, day: 6, book: "28日目", mark: "□", word: "ズボン", reading: "ずぼん", meaning: "바지" },
+      { id: 653, day: 6, book: "28日目", mark: "■", word: "セーター", reading: "せーたー", meaning: "스웨터" },
+      { id: 654, day: 6, book: "28日目", mark: "■", word: "ゼロ", reading: "ぜろ", meaning: "영(0)" },
+      { id: 655, day: 6, book: "28日目", mark: "■", word: "タクシー", reading: "たくしー", meaning: "택시" },
+      { id: 656, day: 6, book: "28日目", mark: "■", word: "テープ", reading: "てーぷ", meaning: "테이프" },
+      { id: 657, day: 6, book: "28日目", mark: "■", word: "テーブル", reading: "てーぶる", meaning: "테이블, 식탁" },
+
+      { id: 658, day: 6, book: "29日目", mark: "", word: "テスト", reading: "てすと", meaning: "테스트, 시험" },
+      { id: 659, day: 6, book: "29日目", mark: "", word: "デパート", reading: "でぱーと", meaning: "백화점" },
+      { id: 660, day: 6, book: "29日目", mark: "", word: "テレビ", reading: "てれび", meaning: "텔레비전" },
+      { id: 661, day: 6, book: "29日目", mark: "□", word: "ドア", reading: "どあ", meaning: "문" },
+      { id: 662, day: 6, book: "29日目", mark: "", word: "トイレ", reading: "といれ", meaning: "화장실" },
+      { id: 663, day: 6, book: "29日目", mark: "■", word: "ナイフ", reading: "ないふ", meaning: "나이프, 칼" },
+      { id: 664, day: 6, book: "29日目", mark: "■", word: "ネクタイ", reading: "ねくたい", meaning: "넥타이" },
+      { id: 665, day: 6, book: "29日目", mark: "□", word: "ノート", reading: "のーと", meaning: "노트, 공책" },
+      { id: 666, day: 6, book: "29日目", mark: "■", word: "パーティー", reading: "ぱーてぃー", meaning: "파티" },
+      { id: 667, day: 6, book: "29日目", mark: "□", word: "バス", reading: "ばす", meaning: "버스" },
+      { id: 668, day: 6, book: "29日目", mark: "■", word: "パン", reading: "ぱん", meaning: "빵" },
+      { id: 669, day: 6, book: "29日目", mark: "■", word: "ハンカチ", reading: "はんかち", meaning: "손수건" },
+      { id: 670, day: 6, book: "29日目", mark: "", word: "ビル", reading: "びる", meaning: "빌딩" },
+      { id: 671, day: 6, book: "29日目", mark: "□", word: "ペン", reading: "ぺん", meaning: "펜" },
+      { id: 672, day: 6, book: "29日目", mark: "■", word: "ボールペン", reading: "ぼーるぺん", meaning: "볼펜" },
+      { id: 673, day: 6, book: "29日目", mark: "■", word: "ポケット", reading: "ぽけっと", meaning: "주머니" },
+      { id: 674, day: 6, book: "29日目", mark: "■", word: "ボタン", reading: "ぼたん", meaning: "단추, 버튼" },
+      { id: 675, day: 6, book: "29日目", mark: "■", word: "ホテル", reading: "ほてる", meaning: "호텔" },
+      { id: 676, day: 6, book: "29日目", mark: "□", word: "メートル", reading: "めーとる", meaning: "미터" },
+      { id: 677, day: 6, book: "29日目", mark: "", word: "ラジオ", reading: "らじお", meaning: "라디오" },
+      { id: 678, day: 6, book: "29日目", mark: "", word: "レストラン", reading: "れすとらん", meaning: "레스토랑" },
+
+      // --- DAY 7: 30日目 (필수 인사말 & 총정리) ---
+      { id: 701, day: 7, book: "30日目", mark: "", word: "ありがとうございます", reading: "ありがとうございます", meaning: "감사합니다" },
+      { id: 702, day: 7, book: "30日目", mark: "", word: "いいえ", reading: "いいえ", meaning: "아니요" },
+      { id: 703, day: 7, book: "30日目", mark: "", word: "いただきます", reading: "いただきます", meaning: "잘 먹겠습니다" },
+      { id: 704, day: 7, book: "30日目", mark: "", word: "いらっしゃいませ", reading: "いらっしゃいませ", meaning: "어서 오세요" },
+      { id: 705, day: 7, book: "30日目", mark: "■", word: "おねがいします", reading: "おねがいします", meaning: "부탁합니다" },
+      { id: 706, day: 7, book: "30日目", mark: "■", word: "おはようございます", reading: "おはようございます", meaning: "좋은 아침입니다 (아침 인사)" },
+      { id: 707, day: 7, book: "30日目", mark: "■", word: "お休みなさい", reading: "おやすみなさい", meaning: "안녕히 주무세요" },
+      { id: 708, day: 7, book: "30日目", mark: "■", word: "ごちそうさまでした", reading: "ごちそうさまでした", meaning: "잘 먹었습니다" },
+      { id: 709, day: 7, book: "30日目", mark: "", word: "こちらこそ", reading: "こちらこそ", meaning: "저야말로" },
+      { id: 710, day: 7, book: "30日目", mark: "■", word: "ごめんなさい", reading: "ごめんなさい", meaning: "미안합니다" },
+      { id: 711, day: 7, book: "30日目", mark: "■", word: "こんにちは", reading: "こんにちは", meaning: "안녕하세요 (낮 인사)" },
+      { id: 712, day: 7, book: "30日目", mark: "", word: "こんばんは", reading: "こんばんは", meaning: "안녕하세요 (저녁 인사)" },
+      { id: 713, day: 7, book: "30日目", mark: "", word: "さようなら", reading: "さようなら", meaning: "안녕히 가세요/계세요" },
+      { id: 714, day: 7, book: "30日目", mark: "■", word: "失礼します", reading: "しつれいします", meaning: "실례합니다" },
+      { id: 715, day: 7, book: "30日目", mark: "", word: "すみません", reading: "すみません", meaning: "죄송합니다, 실례합니다, 저기요" },
+      { id: 716, day: 7, book: "30日目", mark: "■", word: "どういたしまして", reading: "どういたしまして", meaning: "천만에요" },
+      { id: 717, day: 7, book: "30日目", mark: "□", word: "はい", reading: "はい", meaning: "네, 예" },
+      { id: 718, day: 7, book: "30日目", mark: "■", word: "はじめまして", reading: "はじめまして", meaning: "처음 뵙겠습니다" },
+      { id: 719, day: 7, book: "30日目", mark: "", word: "もしもし", reading: "もしもし", meaning: "여보세요" }
+    ];
+
+    // =========================================================================
+    // 3. 상태 관리 (localStorage 연동)
+    // =========================================================================
+    const STORE_KEY = 'jlpt_n5_ios_orange_v1';
+
+    let state = {
+      memorized: [],
+      wrong: [],
+      activeTab: 'plan',      // 'plan' | 'study' | 'review'
+      selectedDay: 1,
+      studyMode: 'list',      // 'list' | 'card'
+      maskReading: false,
+      maskMeaning: false,
+      reviewSubTab: 'wrong'   // 'wrong' | 'choice' | 'test'
+    };
+
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    let quiz = {
+      list: [],
+      idx: 0,
+      answered: false
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORE_KEY);
+        if (saved) {
+          state = { ...state, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error(e);
+      }
+      refreshGlobalIndicators();
+    }
+
+    // =========================================================================
+    // 4. 유틸리티 (일본어 TTS, 토스트)
+    // =========================================================================
+    function speakJP(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast("음성 재생을 지원하지 않는 브라우저입니다.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      let clean = text.split('(')[0].split('/')[0].replace('〜', '').trim();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'ja-JP';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('ios-toast');
+      document.getElementById('ios-toast-text').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2000);
+    }
+
+    // =========================================================================
+    // 5. 네비게이션 & 상단/하단 인디케이터 갱신
+    // =========================================================================
+    function refreshGlobalIndicators() {
+      const total = VOCAB_DB.length;
+      const done = state.memorized.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('header-progress-pill').textContent = `${pct}%`;
+
+      const dot = document.getElementById('tab-review-dot');
+      if (state.wrong.length > 0) dot.classList.remove('hidden');
+      else dot.classList.add('hidden');
+    }
+
+    function switchMainTab(tab) {
+      state.activeTab = tab;
+      saveState();
+
+      // 스크롤 맨 위로
+      document.getElementById('app-scroll-area').scrollTo({ top: 0, behavior: 'smooth' });
+
+      const titles = {
+        plan: '7일 학습 플랜',
+        study: `Day ${state.selectedDay} 집중 학습`,
+        review: '오답 · 쪽지시험 복습'
+      };
+      document.getElementById('header-title').textContent = titles[tab];
+
+      ['plan', 'study', 'review'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          sec.classList.remove('hidden');
+          nav.classList.add('text-orange-500');
+          nav.classList.remove('text-stone-400');
+        } else {
+          sec.classList.add('hidden');
+          nav.classList.remove('text-orange-500');
+          nav.classList.add('text-stone-400');
+        }
+      });
+
+      if (tab === 'plan') renderPlanTab();
+      if (tab === 'study') renderStudyTab();
+      if (tab === 'review') renderReviewTab();
+    }
+
+    // =========================================================================
+    // 6. TAB 1: 학습 플랜 렌더링
+    // =========================================================================
+    function renderPlanTab() {
+      const total = VOCAB_DB.length;
+      const done = state.memorized.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('plan-total-fraction').textContent = `${done} / ${total} 단어`;
+      document.getElementById('plan-total-percent').textContent = `${pct}%`;
+      document.getElementById('plan-total-bar').style.width = `${pct}%`;
+      document.getElementById('plan-wrong-badge').textContent = `${state.wrong.length}개`;
+
+      const listEl = document.getElementById('plan-day-list');
+      listEl.innerHTML = '';
+
+      PLAN_DAYS.forEach(p => {
+        const words = VOCAB_DB.filter(w => w.day === p.day);
+        const memCount = words.filter(w => state.memorized.includes(w.id)).length;
+        const dayPct = words.length ? Math.round((memCount / words.length) * 100) : 0;
+        const isDone = dayPct === 100;
+
+        const card = document.createElement('div');
+        card.className = `bg-white rounded-2xl border ${isDone ? 'border-orange-300 bg-orange-50/30' : 'border-stone-200/80'} p-4 shadow-sm transition active:scale-[0.99]`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md ${isDone ? 'bg-orange-500 text-white' : 'bg-orange-100 text-orange-700'} text-[11px] font-extrabold">
+                  DAY ${p.day}
+                </span>
+                <span class="text-[11px] text-stone-400 font-medium">${p.range}</span>
+              </div>
+              <h3 class="text-sm font-bold text-stone-900 mt-1.5">${p.title}</h3>
+              <p class="text-xs text-stone-500 mt-0.5">${p.desc}</p>
+            </div>
+            <button onclick="startDayStudy(${p.day})" class="px-3.5 py-2 rounded-xl text-xs font-bold ${isDone ? 'bg-orange-100 text-orange-700' : 'bg-orange-500 text-white shadow-sm shadow-orange-400/25'} shrink-0 active:scale-95 transition">
+              ${isDone ? '복습' : '학습 시작'}
+            </button>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-stone-100 flex items-center gap-3">
+            <div class="flex-1 h-2 bg-stone-100 rounded-full overflow-hidden">
+              <div class="h-full bg-orange-400 rounded-full transition-all duration-500" style="width: ${dayPct}%"></div>
+            </div>
+            <span class="text-[11px] font-bold text-stone-600 shrink-0">${memCount}/${words.length} (${dayPct}%)</span>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function startDayStudy(day) {
+      state.selectedDay = day;
+      fcIndex = 0;
+      fcFlipped = false;
+      switchMainTab('study');
+    }
+
+    // =========================================================================
+    // 7. TAB 2: 학습 탭 렌더링 (리스트 & 플래시카드)
+    // =========================================================================
+    function renderStudyTab() {
+      document.getElementById('header-title').textContent = `Day ${state.selectedDay} 집중 학습`;
+
+      // 상단 Day 1~7 필터 칩
+      const chipBox = document.getElementById('study-day-chips');
+      chipBox.innerHTML = '';
+      PLAN_DAYS.forEach(p => {
+        const active = state.selectedDay === p.day;
+        const btn = document.createElement('button');
+        btn.onclick = () => {
+          state.selectedDay = p.day;
+          fcIndex = 0;
+          fcFlipped = false;
+          saveState();
+          renderStudyTab();
+        };
+        btn.className = `px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
+          active
+            ? 'bg-orange-500 text-white shadow-sm shadow-orange-400/30'
+            : 'bg-white border border-stone-200 text-stone-600'
+        }`;
+        btn.textContent = `Day ${p.day}`;
+        chipBox.appendChild(btn);
+      });
+
+      const meta = PLAN_DAYS.find(p => p.day === state.selectedDay);
+      const dayWords = VOCAB_DB.filter(w => w.day === state.selectedDay);
+      const memCount = dayWords.filter(w => state.memorized.includes(w.id)).length;
+
+      document.getElementById('study-badge-day').textContent = `DAY ${meta.day}`;
+      document.getElementById('study-title').textContent = meta.title;
+      document.getElementById('study-sub').textContent = `${meta.range} · ${memCount}/${dayWords.length} 암기`;
+
+      // 가리기 버튼 UI 상태
+      const btnRead = document.getElementById('btn-mask-reading');
+      const btnMean = document.getElementById('btn-mask-meaning');
+      btnRead.className = state.maskReading
+        ? 'py-2 px-3 rounded-xl text-xs font-bold border border-orange-400 bg-orange-100 text-orange-800 flex items-center justify-center gap-1.5 transition'
+        : 'py-2 px-3 rounded-xl text-xs font-semibold border border-stone-200 bg-stone-50 text-stone-700 flex items-center justify-center gap-1.5 transition';
+      btnMean.className = state.maskMeaning
+        ? 'py-2 px-3 rounded-xl text-xs font-bold border border-orange-400 bg-orange-100 text-orange-800 flex items-center justify-center gap-1.5 transition'
+        : 'py-2 px-3 rounded-xl text-xs font-semibold border border-stone-200 bg-stone-50 text-stone-700 flex items-center justify-center gap-1.5 transition';
+
+      // 뷰 모드 전환
+      const listBtn = document.getElementById('btn-mode-list');
+      const cardBtn = document.getElementById('btn-mode-card');
+      const listView = document.getElementById('study-list-view');
+      const cardView = document.getElementById('study-card-view');
+
+      if (state.studyMode === 'list') {
+        listBtn.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white text-stone-900 shadow-sm transition';
+        cardBtn.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-stone-500 transition';
+        listView.classList.remove('hidden');
+        cardView.classList.add('hidden');
+        renderWordCardsList(dayWords);
+      } else {
+        cardBtn.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white text-stone-900 shadow-sm transition';
+        listBtn.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-stone-500 transition';
+        listView.classList.add('hidden');
+        cardView.classList.remove('hidden');
+        renderFlashcardView(dayWords);
+      }
+    }
+
+    function setStudyMode(mode) {
+      state.studyMode = mode;
+      fcIndex = 0;
+      fcFlipped = false;
+      saveState();
+      renderStudyTab();
+    }
+
+    function toggleMask(type) {
+      if (type === 'reading') state.maskReading = !state.maskReading;
+      if (type === 'meaning') state.maskMeaning = !state.maskMeaning;
+      saveState();
+      renderStudyTab();
+    }
+
+    function renderWordCardsList(words) {
+      const container = document.getElementById('study-list-view');
+      container.innerHTML = '';
+
+      words.forEach(w => {
+        const isMem = state.memorized.includes(w.id);
+        const isWrong = state.wrong.includes(w.id);
+
+        let markTag = '';
+        if (w.mark === '■') markTag = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-orange-100 text-orange-700">■</span>`;
+        else if (w.mark === '□') markTag = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-stone-100 text-stone-600">□</span>`;
+        else if (w.mark === '★') markTag = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700">★</span>`;
+
+        const el = document.createElement('div');
+        el.className = `bg-white rounded-2xl border ${isMem ? 'border-stone-200/60 opacity-65' : 'border-stone-200/90'} p-3.5 shadow-sm flex items-center justify-between gap-2.5 transition`;
+
+        el.innerHTML = `
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5">
+              ${markTag}
+              <span class="jp-text font-bold text-base text-stone-900 ${isMem ? 'line-through text-stone-400' : ''} break-keep">${w.word}</span>
+              <span class="text-[10px] text-stone-400 shrink-0">${w.book}</span>
+            </div>
+            <div class="mt-1 flex flex-col gap-0.5">
+              <div onclick="this.classList.toggle('revealed')" class="jp-text text-xs font-semibold text-orange-600 cursor-pointer w-fit ${state.maskReading ? 'masked-blur bg-orange-50 px-1.5 py-0.5 rounded' : ''}">
+                ${w.reading}
+              </div>
+              <div onclick="this.classList.toggle('revealed')" class="text-xs text-stone-600 cursor-pointer w-fit ${state.maskMeaning ? 'masked-blur bg-stone-100 px-1.5 py-0.5 rounded' : ''}">
+                ${w.meaning}
+              </div>
+            </div>
+          </div>
+
+          <!-- 우측 한손 조작 액션 버튼 묶음 -->
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="speakJP('${w.reading.replace(/'/g, "\\'")}')" class="w-9 h-9 rounded-xl bg-stone-100 text-stone-600 flex items-center justify-center active:scale-90 transition" title="발음">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>
+            </button>
+
+            <button onclick="toggleWrongItem(${w.id})" class="w-9 h-9 rounded-xl flex items-center justify-center active:scale-90 transition ${
+              isWrong ? 'bg-rose-100 text-rose-600' : 'bg-stone-100 text-stone-400'
+            }" title="헷갈림(오답)">
+              <svg class="w-4 h-4" fill="${isWrong ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
+            </button>
+
+            <button onclick="toggleMemItem(${w.id})" class="w-9 h-9 rounded-xl flex items-center justify-center active:scale-90 transition ${
+              isMem ? 'bg-orange-500 text-white shadow-sm' : 'bg-orange-50 text-orange-400 border border-orange-200'
+            }" title="외움 체크">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+            </button>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    // 플래시카드 로직 & 터치 스와이프
+    function renderFlashcardView(words) {
+      if (!words.length) return;
+      if (fcIndex >= words.length) fcIndex = 0;
+      if (fcIndex < 0) fcIndex = words.length - 1;
+
+      const w = words[fcIndex];
+      document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${words.length}`;
+
+      const inner = document.getElementById('flashcard-inner');
+      if (fcFlipped) inner.classList.add('rotate-y-180');
+      else inner.classList.remove('rotate-y-180');
+
+      document.getElementById('fc-bookday').textContent = w.book;
+      document.getElementById('fc-bookday-back').textContent = w.book;
+      document.getElementById('fc-mark').textContent = w.mark ? `${w.mark} 중요 기출` : '기본 단어';
+      document.getElementById('fc-word').textContent = w.word;
+      document.getElementById('fc-reading').textContent = w.reading;
+      document.getElementById('fc-meaning').textContent = w.meaning;
+
+      const isMem = state.memorized.includes(w.id);
+      const isWrong = state.wrong.includes(w.id);
+
+      const btnMem = document.getElementById('fc-btn-mem');
+      btnMem.textContent = isMem ? '외움 완료됨 ✓' : '외움 체크 ✓';
+      btnMem.className = isMem
+        ? 'flex-1 h-12 rounded-2xl font-bold text-xs bg-stone-800 text-white active:scale-95 transition'
+        : 'flex-1 h-12 rounded-2xl font-bold text-xs bg-orange-500 text-white shadow-sm shadow-orange-400/30 active:scale-95 transition';
+
+      const btnWrong = document.getElementById('fc-btn-wrong');
+      btnWrong.textContent = isWrong ? '오답 등록됨' : '헷갈림 +';
+      btnWrong.className = isWrong
+        ? 'flex-1 h-12 rounded-2xl font-bold text-xs bg-rose-500 text-white active:scale-95 transition'
+        : 'flex-1 h-12 rounded-2xl font-bold text-xs border border-rose-200 bg-rose-50 text-rose-600 active:scale-95 transition';
+    }
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      const words = VOCAB_DB.filter(w => w.day === state.selectedDay);
+      renderFlashcardView(words);
+    }
+
+    function nextFlashcard() {
+      fcIndex++;
+      fcFlipped = false;
+      const words = VOCAB_DB.filter(w => w.day === state.selectedDay);
+      renderFlashcardView(words);
+    }
+
+    function prevFlashcard() {
+      fcIndex--;
+      fcFlipped = false;
+      const words = VOCAB_DB.filter(w => w.day === state.selectedDay);
+      renderFlashcardView(words);
+    }
+
+    function speakCurrentFlashcard() {
+      const words = VOCAB_DB.filter(w => w.day === state.selectedDay);
+      if (words[fcIndex]) speakJP(words[fcIndex].reading);
+    }
+
+    function toggleCurrentCardMem() {
+      const words = VOCAB_DB.filter(w => w.day === state.selectedDay);
+      if (words[fcIndex]) toggleMemItem(words[fcIndex].id);
+    }
+
+    function toggleCurrentCardWrong() {
+      const words = VOCAB_DB.filter(w => w.day === state.selectedDay);
+      if (words[fcIndex]) toggleWrongItem(words[fcIndex].id);
+    }
+
+    // 스와이프 이벤트 바인딩
+    let touchStartX = 0;
+    const fcTouchZone = document.getElementById('flashcard-touch-zone');
+    fcTouchZone.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    fcTouchZone.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        if (diff < 0) nextFlashcard();
+        else prevFlashcard();
+      }
+    }, { passive: true });
+
+    // 공통 토글 함수
+    function toggleMemItem(id) {
+      const idx = state.memorized.indexOf(id);
+      if (idx > -1) state.memorized.splice(idx, 1);
+      else state.memorized.push(id);
+      saveState();
+      if (state.activeTab === 'study') renderStudyTab();
+    }
+
+    function toggleWrongItem(id) {
+      const idx = state.wrong.indexOf(id);
+      if (idx > -1) {
+        state.wrong.splice(idx, 1);
+        showToast("오답노트에서 해제했습니다.");
+      } else {
+        state.wrong.push(id);
+        showToast("오답노트에 추가했습니다.");
+      }
+      saveState();
+      if (state.activeTab === 'study') renderStudyTab();
+      if (state.activeTab === 'review') renderReviewTab();
+    }
+
+    // =========================================================================
+    // 8. TAB 3: 복습 탭 (오답노트 / 4지선다 퀴즈 / 쪽지시험 테스트)
+    // =========================================================================
+    function renderReviewTab() {
+      document.getElementById('seg-wrong-count').textContent = state.wrong.length;
+
+      ['wrong', 'choice', 'test'].forEach(sub => {
+        const btn = document.getElementById(`seg-${sub}`);
+        if (state.reviewSubTab === sub) {
+          btn.className = 'py-2 rounded-xl text-xs font-bold bg-white text-stone-900 shadow-sm transition';
+        } else {
+          btn.className = 'py-2 rounded-xl text-xs font-bold text-stone-500 transition';
+        }
+      });
+
+      const wrongView = document.getElementById('review-sub-wrong');
+      const quizView = document.getElementById('review-sub-quiz');
+
+      if (state.reviewSubTab === 'wrong') {
+        wrongView.classList.remove('hidden');
+        quizView.classList.add('hidden');
+        renderWrongNotes();
+      } else {
+        wrongView.classList.add('hidden');
+        quizView.classList.remove('hidden');
+        initQuizSession();
+      }
+    }
+
+    function setReviewSubTab(sub) {
+      state.reviewSubTab = sub;
+      saveState();
+      renderReviewTab();
+    }
+
+    function renderWrongNotes() {
+      const wrongWords = VOCAB_DB.filter(w => state.wrong.includes(w.id));
+      const emptyEl = document.getElementById('wrong-empty-state');
+      const listEl = document.getElementById('wrong-cards-container');
+      listEl.innerHTML = '';
+
+      if (wrongWords.length === 0) {
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      wrongWords.forEach(w => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-stone-200/80 p-3.5 shadow-sm flex items-center justify-between gap-3';
+        card.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-orange-100 text-orange-700 text-[10px] font-bold">Day ${w.day}</span>
+              <span class="text-[10px] text-stone-400">${w.book}</span>
+            </div>
+            <div class="jp-text text-base font-bold text-stone-900 mt-1 break-keep">${w.word}</div>
+            <div class="jp-text text-xs font-semibold text-orange-600">${w.reading}</div>
+            <div class="text-xs text-stone-600">${w.meaning}</div>
+          </div>
+          <div class="flex flex-col items-end gap-1.5 shrink-0">
+            <button onclick="speakJP('${w.reading.replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-xl bg-stone-100 text-stone-600 flex items-center justify-center active:scale-90">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>
+            </button>
+            <button onclick="masterWrongItem(${w.id})" class="px-3 py-1.5 rounded-xl bg-orange-500 text-white text-[11px] font-bold shadow-sm active:scale-95">
+              바로 외움 ✓
+            </button>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function masterWrongItem(id) {
+      const idx = state.wrong.indexOf(id);
+      if (idx > -1) state.wrong.splice(idx, 1);
+      if (!state.memorized.includes(id)) state.memorized.push(id);
+      saveState();
+      renderReviewTab();
+      showToast("암기 완료 처리되었습니다!");
+    }
+
+    // 퀴즈 & 쪽지시험 세션
+    function initQuizSession() {
+      const scope = document.getElementById('quiz-scope-select').value;
+      let pool = [];
+      if (scope === 'all') {
+        pool = [...VOCAB_DB];
+      } else if (scope === 'wrong') {
+        pool = VOCAB_DB.filter(w => state.wrong.includes(w.id));
+        if (!pool.length) {
+          showToast("오답노트가 비어 전체 범위로 출제합니다.");
+          pool = [...VOCAB_DB];
+        }
+      } else {
+        pool = VOCAB_DB.filter(w => w.day === Number(scope));
+      }
+
+      quiz.list = pool.sort(() => Math.random() - 0.5).slice(0, 10);
+      quiz.idx = 0;
+      quiz.answered = false;
+      renderQuizStep();
+    }
+
+    function renderQuizStep() {
+      const q = quiz.list[quiz.idx];
+      if (!q) {
+        showToast("10문제 테스트를 완료했습니다! 🎉");
+        initQuizSession();
+        return;
+      }
+
+      quiz.answered = false;
+      document.getElementById('quiz-badge').textContent = `문제 ${quiz.idx + 1} / ${quiz.list.length}`;
+      document.getElementById('quiz-word').textContent = q.word;
+      document.getElementById('quiz-result-box').classList.add('hidden');
+
+      const choiceArea = document.getElementById('quiz-choices-area');
+      const typingArea = document.getElementById('quiz-typing-area');
+
+      if (state.reviewSubTab === 'choice') {
+        document.getElementById('quiz-prompt').textContent = "알맞은 읽기(히라가나)와 뜻을 고르세요";
+        choiceArea.classList.remove('hidden');
+        typingArea.classList.add('hidden');
+
+        const others = VOCAB_DB.filter(x => x.id !== q.id).sort(() => Math.random() - 0.5).slice(0, 3);
+        const options = [q, ...others].sort(() => Math.random() - 0.5);
+        choiceArea.innerHTML = '';
+
+        options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'w-full p-3 rounded-2xl border border-stone-200 bg-stone-50 text-left transition active:scale-[0.99]';
+          btn.innerHTML = `
+            <div class="jp-text text-xs font-bold text-orange-600">${opt.reading}</div>
+            <div class="text-xs font-semibold text-stone-800 mt-0.5">${opt.meaning}</div>
+          `;
+          btn.onclick = () => selectChoiceOption(opt.id === q.id, btn);
+          choiceArea.appendChild(btn);
+        });
+      } else {
+        document.getElementById('quiz-prompt').textContent = "쪽지시험처럼 읽기와 뜻을 직접 입력하세요";
+        choiceArea.classList.add('hidden');
+        typingArea.classList.remove('hidden');
+
+        const inR = document.getElementById('quiz-in-reading');
+        const inM = document.getElementById('quiz-in-meaning');
+        inR.value = '';
+        inM.value = '';
+        inR.disabled = false;
+        inM.disabled = false;
+        document.getElementById('quiz-submit-btn').disabled = false;
+      }
+    }
+
+    function selectChoiceOption(isCorrect, btn) {
+      if (quiz.answered) return;
+      quiz.answered = true;
+      const q = quiz.list[quiz.idx];
+
+      if (isCorrect) {
+        btn.className = 'w-full p-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left';
+        showQuizResult(true, `${q.reading} · ${q.meaning}`);
+      } else {
+        btn.className = 'w-full p-3 rounded-2xl border-2 border-rose-500 bg-rose-50 text-left';
+        if (!state.wrong.includes(q.id)) state.wrong.push(q.id);
+        saveState();
+        document.getElementById('seg-wrong-count').textContent = state.wrong.length;
+        showQuizResult(false, `정답: ${q.reading} (${q.meaning}) · 오답노트 자동 저장`);
+      }
+    }
+
+    function checkTypingAnswer() {
+      if (quiz.answered) return;
+      const q = quiz.list[quiz.idx];
+      const rVal = document.getElementById('quiz-in-reading').value.trim();
+      const mVal = document.getElementById('quiz-in-meaning').value.trim();
+
+      if (!rVal && !mVal) {
+        showToast("읽기 또는 의미를 입력해 주세요.");
+        return;
+      }
+
+      quiz.answered = true;
+      document.getElementById('quiz-in-reading').disabled = true;
+      document.getElementById('quiz-in-meaning').disabled = true;
+      document.getElementById('quiz-submit-btn').disabled = true;
+
+      const validR = q.reading.split('/').map(s => s.trim());
+      const rOk = validR.some(r => r === rVal || (rVal.length >= 2 && r.includes(rVal)));
+      const validM = q.meaning.replace(/\(.*?\)/g, '').split(',').map(s => s.trim());
+      const mOk = mVal.length > 0 && validM.some(m => m.includes(mVal) || mVal.includes(m));
+
+      if (rOk && mOk) {
+        showQuizResult(true, `완벽합니다! ${q.reading} · ${q.meaning}`);
+      } else {
+        if (!state.wrong.includes(q.id)) state.wrong.push(q.id);
+        saveState();
+        document.getElementById('seg-wrong-count').textContent = state.wrong.length;
+        showQuizResult(false, `정답: [${q.reading}] ${q.meaning}`);
+      }
+    }
+
+    function showQuizResult(ok, desc) {
+      const box = document.getElementById('quiz-result-box');
+      const title = document.getElementById('quiz-result-title');
+      const descEl = document.getElementById('quiz-result-desc');
+
+      box.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'bg-rose-50', 'text-rose-900');
+      if (ok) {
+        box.classList.add('bg-emerald-50', 'text-emerald-900');
+        title.textContent = "⭕ 정답입니다!";
+      } else {
+        box.classList.add('bg-rose-50', 'text-rose-900');
+        title.textContent = "❌ 오답입니다!";
+      }
+      descEl.textContent = desc;
+      speakQuizCurrent();
+    }
+
+    function nextQuizStep() {
+      quiz.idx++;
+      renderQuizStep();
+    }
+
+    function speakQuizCurrent() {
+      const q = quiz.list[quiz.idx];
+      if (q) speakJP(q.reading);
+    }
+
+    // =========================================================================
+    // 9. 초기화 시트 제어
+    // =========================================================================
+    function openResetModal() {
+      const el = document.getElementById('reset-sheet');
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const el = document.getElementById('reset-sheet');
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function executeReset() {
+      localStorage.removeItem(STORE_KEY);
+      state = {
+        memorized: [],
+        wrong: [],
+        activeTab: 'plan',
+        selectedDay: 1,
+        studyMode: 'list',
+        maskReading: false,
+        maskMeaning: false,
+        reviewSubTab: 'wrong'
+      };
+      closeResetModal();
+      refreshGlobalIndicators();
+      switchMainTab('plan');
+      showToast("학습 기록이 초기화되었습니다.");
+    }
+
+    // 앱 시작
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      refreshGlobalIndicators();
+      switchMainTab(state.activeTab || 'plan');
+    });
+  </script>
+</body>
+</html>
